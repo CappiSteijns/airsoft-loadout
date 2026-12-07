@@ -273,8 +273,30 @@
       }
       svg.querySelector(".fig-gun-base").classList.toggle("hidden", !!src);
       const onTypes = new Set(gun ? equippedAtts(p, gunIdx).map(({ a }) => a.type) : []);
+
+      // product photos on the figure: equipped gear and the drawn gun's attachments
+      const photos = {};
+      TABS.forEach((tab) => (p[tab] || []).forEach((it, i) => {
+        if (it.image && isEquipped(p, tab, i) && !photos["gear:" + it.type]) photos["gear:" + it.type] = it.image;
+      }));
+      if (gun) equippedAtts(p, gunIdx).forEach(({ a }) => { if (a.image) photos["att:" + a.type] = a.image; });
+      svg.querySelectorAll("[data-gear], [data-att]").forEach((g) => {
+        const ph = [...g.children].find((c) => c.classList.contains("ph"));
+        if (!ph) return;
+        const key = g.dataset.att ? "att:" + g.dataset.att : "gear:" + g.dataset.gear;
+        const src = photos[key] ? resolve(photos[key]) : "";
+        g.classList.toggle("has-photo", !!src);
+        if (src && ph.getAttribute("href") !== src) {
+          ph.onerror = () => g.classList.remove("has-photo");
+          ph.setAttribute("href", src);
+        }
+      });
+      // with a gun photo, attachments without a photo are already part of that photo
+      const drawTypes = new Set(gun ? equippedAtts(p, gunIdx).filter(({ a }) => !src || a.image).map(({ a }) => a.type) : []);
+      const light = gun && equippedAtts(p, gunIdx).some(({ a }) => a.type === "laser" && /light|lamp|zaklamp|flash/i.test(a.name));
+      svg.querySelector('[data-att="laser"]').classList.toggle("is-light", !!light);
       svg.querySelectorAll("[data-att]").forEach((g) => {
-        const was = g.classList.contains("on"), now = onTypes.has(g.dataset.att);
+        const was = g.classList.contains("on"), now = drawTypes.has(g.dataset.att);
         g.classList.toggle("on", now);
         if (now && !was && !animate) { g.classList.remove("pop"); void g.getBoundingClientRect(); g.classList.add("pop"); }
       });

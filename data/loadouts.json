@@ -12,7 +12,7 @@
       "role": "Assault",
       "accent": "#c6ff3d",
       "photo": "",
-      "bio": "Speelt sinds 2018. Main: Specna Arms SA-P22 PRIME in half bronze.",
+      "bio": "Speelt sinds 2018. Main: Specna Arms SA-P20 PRIME in half bronze.",
       "stats": {
         "Ervaring": "sinds 2018",
         "Favoriete veld": "CQB",
@@ -21,30 +21,59 @@
       "loadout": [
         {
           "slot": "Primary",
-          "name": "Specna Arms SA-P22 PRIME",
+          "name": "Specna Arms SA-P20 PRIME",
           "type": "rifle",
-          "image": "images/sa-p22.png",
+          "image": "images/sa-p20.png",
           "notes": "HAL ETU · half bronze · high torque. Specs van een webshop, check of ze kloppen met jouw exemplaar.",
           "details": {
             "Systeem": "AEG, HAL ETU",
             "Gearbox": "Aether V2, 16:1 staal",
             "Motor": "22TPA high torque",
-            "Kracht": "± 1,8 J (440 FPS)",
-            "Lengte": "800-890 mm",
-            "Gewicht": "2740 g",
-            "Binnenloop": "370 mm, 6,02 mm",
+            "Kracht": "± 1,7 J (0,20 g)",
+            "Lengte": "750-830 mm",
+            "Gewicht": "2685 g",
+            "Binnenloop": "300 mm, 6,02 mm",
             "Hop-up": "TDC Magnus",
             "Mags": "2x S-MAG mid-cap 125",
             "Gekocht": "23-07-2025 · Gunfire.com",
             "Prijs": "€ 350,51"
           },
           "stats": {
-            "Bereik": 80,
+            "Bereik": 75,
             "Vuursnelheid": 80,
-            "Mobiliteit": 65,
-            "Precisie": 80
+            "Mobiliteit": 70,
+            "Precisie": 75
           },
           "attachments": [
+            {
+              "type": "optic",
+              "name": "Red dot reflex sight (4 reticles)",
+              "image": "images/red-dot.png",
+              "equipped": true,
+              "mods": {
+                "Precisie": 10,
+                "Mobiliteit": -2
+              }
+            },
+            {
+              "type": "muzzle",
+              "name": "Grooved mock suppressor",
+              "image": "images/suppressor.png",
+              "equipped": true,
+              "mods": {
+                "Precisie": 3,
+                "Mobiliteit": -5
+              }
+            },
+            {
+              "type": "laser",
+              "name": "Weapon flashlight met drukschakelaar",
+              "image": "images/flashlight.png",
+              "equipped": true,
+              "mods": {
+                "Mobiliteit": -2
+              }
+            },
             {
               "type": "grip",
               "name": "Angled foregrip (standaard)",
@@ -144,9 +173,9 @@
       "gear": [
         {
           "slot": "Helm",
-          "name": "FAST Helm PJ - Tan",
+          "name": "FAST Helm PJ",
           "type": "helmet",
-          "image": "images/fast-helm-tan.png",
+          "image": "images/fast-helm.png",
           "details": {
             "Gekocht": "18-04-2019 · QTAC Airsoft",
             "Prijs": "€ 49,90"
@@ -184,9 +213,9 @@
         },
         {
           "slot": "Bescherming",
-          "name": "Full-seal bril (placeholder)",
+          "name": "Full-seal goggles - grijze lens",
           "type": "goggles",
-          "notes": "Stond niet in het aankoopoverzicht. Vul in wat je gebruikt."
+          "image": "images/goggles.png"
         }
       ],
       "extras": [
@@ -195,7 +224,7 @@
           "name": "Novritsch LiPo V1 11.1V 1450mAh 30C stick",
           "type": "battery",
           "image": "images/lipo-1450.png",
-          "notes": "Voor de SA-P22",
+          "notes": "Voor de SA-P20",
           "details": {
             "Gekocht": "06-08-2025 · Novritsch",
             "Prijs": "€ 38,00 (2x)"
@@ -261,6 +290,32 @@
             "Gekocht": "03-08-2018 · QTAC Airsoft",
             "Prijs": "€ 54,90"
           }
+        },
+        {
+          "slot": "Lader",
+          "name": "B3 AC Compact LiPo lader",
+          "type": "charger",
+          "image": "images/lipo-charger.png",
+          "notes": "Voor de LiPo's"
+        },
+        {
+          "slot": "Tool",
+          "name": "Battery checker (Capacity Controller)",
+          "type": "tool",
+          "image": "images/battery-checker.png"
+        },
+        {
+          "slot": "Tool",
+          "name": "EMG electric speedloader",
+          "type": "tool",
+          "image": "images/emg-speedloader.png"
+        },
+        {
+          "slot": "Tool",
+          "name": "Novritsch Compact Chrono",
+          "type": "tool",
+          "image": "images/chrono.png",
+          "notes": "FPS meten voor de game"
         }
       ]
     },
