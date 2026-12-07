@@ -23,6 +23,19 @@ In het midden staat een gestileerde operator met lijnen naar alle items uit LOAD
   Precies plaatsen kan ook met coördinaten: `"anchor": [0.6, 0.35]` (x en y van 0 tot 1 binnen de figuur).
 - Eigen foto in plaats van de figuur: `"figure": "images/cappi.png"` bij de speler. Gebruik een staande foto met transparante achtergrond in verhouding 1:2 (bijv. 600x1200). Zet dan bij de items een `anchor` met coördinaten.
 
+## Equippen en attachments
+- Elk item heeft een equip-knop (✓ / +), ook met `SPATIE` voor het geselecteerde item. Uitgerust of niet zie je direct terug op de figuur.
+- Standaard staat alles aan. Een item standaard uit zetten: `"equipped": false`.
+- Wapens kunnen `attachments` hebben. Per type (optic, muzzle, grip, laser, mag, stock) kan er één tegelijk aan:
+  ```json
+  "attachments": [
+    { "type": "optic", "name": "Red dot", "image": "images/reddot.png", "equipped": true, "mods": { "Precisie": 10, "Mobiliteit": -2 } }
+  ]
+  ```
+  `mods` passen de stats-balkjes aan (groen = beter, rood = slechter).
+- Wat je in de site equipt wordt per browser onthouden. De standaard komt uit het JSON-bestand en met "Reset loadout" ga je daar weer naar terug.
+- Heeft het eerste uitgeruste geweer een `image`, dan staat die foto ook in de handen van de figuur.
+
 ## Deployen met Portainer (Unraid)
 1. Portainer > Stacks > Add stack > **Repository**.
 2. Repository URL: de GitHub repo, Compose path: `docker-compose.yml`.

@@ -41,7 +41,72 @@
             "Vuursnelheid": 80,
             "Mobiliteit": 65,
             "Precisie": 80
-          }
+          },
+          "attachments": [
+            {
+              "type": "optic",
+              "name": "Red dot (placeholder)",
+              "image": "",
+              "mods": {
+                "Precisie": 10,
+                "Mobiliteit": -2
+              },
+              "equipped": true
+            },
+            {
+              "type": "optic",
+              "name": "Holo sight (placeholder)",
+              "image": "",
+              "mods": {
+                "Precisie": 12,
+                "Mobiliteit": -4
+              }
+            },
+            {
+              "type": "muzzle",
+              "name": "Mock suppressor (placeholder)",
+              "image": "",
+              "mods": {
+                "Mobiliteit": -6,
+                "Precisie": 3
+              }
+            },
+            {
+              "type": "grip",
+              "name": "Angled foregrip (standaard)",
+              "image": "",
+              "mods": {
+                "Precisie": 4
+              },
+              "equipped": true
+            },
+            {
+              "type": "grip",
+              "name": "Vertical grip (placeholder)",
+              "image": "",
+              "mods": {
+                "Precisie": 6,
+                "Mobiliteit": -3
+              }
+            },
+            {
+              "type": "laser",
+              "name": "Tactical light (placeholder)",
+              "image": "",
+              "mods": {
+                "Mobiliteit": -2
+              }
+            },
+            {
+              "type": "mag",
+              "name": "Hi-cap mag 300 BB's (placeholder)",
+              "image": "",
+              "mods": {
+                "Vuursnelheid": 5,
+                "Mobiliteit": -4
+              }
+            }
+          ]
         },
         {
           "slot": "Sidearm",
@@ -73,12 +138,6 @@
           "name": "FAST helm (placeholder)",
           "type": "helmet",
           "notes": "Met rails"
-        },
-        {
-          "slot": "Optic",
-          "name": "Red dot (placeholder)",
-          "type": "optic",
-          "notes": ""
         },
         {
           "slot": "Bescherming",
@@ -131,7 +190,38 @@
             "Vuursnelheid": 15,
             "Mobiliteit": 40,
             "Precisie": 95
-          }
+          },
+          "attachments": [
+            {
+              "type": "optic",
+              "name": "Scope 3-9x40 (placeholder)",
+              "image": "",
+              "mods": {
+                "Precisie": 5,
+                "Bereik": 5,
+                "Mobiliteit": -5
+              },
+              "equipped": true
+            },
+            {
+              "type": "muzzle",
+              "name": "Mock suppressor (placeholder)",
+              "image": "",
+              "mods": {
+                "Mobiliteit": -4
+              },
+              "equipped": true
+            },
+            {
+              "type": "stock",
+              "name": "Bipod (placeholder)",
+              "image": "",
+              "mods": {
+                "Precisie": 8,
+                "Mobiliteit": -10
+              }
+            }
+          ]
         },
         {
           "slot": "Secondary",
@@ -155,12 +245,6 @@
           "slot": "Camo",
           "name": "Ghillie suit (placeholder)",
           "type": "vest",
-          "notes": ""
-        },
-        {
-          "slot": "Optic",
-          "name": "Scope 3-9x40 (placeholder)",
-          "type": "optic",
           "notes": ""
         },
         {
@@ -208,7 +292,37 @@
             "Vuursnelheid": 95,
             "Mobiliteit": 30,
             "Precisie": 55
-          }
+          },
+          "attachments": [
+            {
+              "type": "optic",
+              "name": "Red dot (placeholder)",
+              "image": "",
+              "mods": {
+                "Precisie": 8
+              }
+            },
+            {
+              "type": "grip",
+              "name": "Vertical grip (placeholder)",
+              "image": "",
+              "mods": {
+                "Precisie": 6,
+                "Mobiliteit": -3
+              },
+              "equipped": true
+            },
+            {
+              "type": "laser",
+              "name": "PEQ box (placeholder)",
+              "image": "",
+              "mods": {
+                "Precisie": 3,
+                "Mobiliteit": -2
+              },
+              "equipped": true
+            }
+          ]
         },
         {
           "slot": "Sidearm",
@@ -284,7 +398,37 @@
             "Vuursnelheid": 30,
             "Mobiliteit": 75,
             "Precisie": 45
-          }
+          },
+          "attachments": [
+            {
+              "type": "muzzle",
+              "name": "Breacher muzzle (fictief)",
+              "image": "",
+              "mods": {
+                "Bereik": -5,
+                "Mobiliteit": 2
+              },
+              "equipped": true
+            },
+            {
+              "type": "laser",
+              "name": "Weapon light (fictief)",
+              "image": "",
+              "mods": {
+                "Mobiliteit": -1
+              },
+              "equipped": true
+            },
+            {
+              "type": "stock",
+              "name": "Side saddle shells (fictief)",
+              "image": "",
+              "mods": {
+                "Vuursnelheid": 5,
+                "Mobiliteit": -3
+              }
+            }
+          ]
         },
         {
           "slot": "Sidearm",
