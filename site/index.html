@@ -24,35 +24,27 @@
   </header>
 
   <main class="layout">
-    <!-- left: what the operator carries -->
-    <section class="col col-slots">
+    <!-- left: operator profile -->
+    <aside class="col col-profile" id="profile"></aside>
+
+    <!-- centre: gunsmith or inventory -->
+    <section class="col col-main">
       <nav class="tabs" id="tabs">
         <button data-tab="loadout">WAPENS</button>
         <button data-tab="gear">GEAR</button>
         <button data-tab="extras">EXTRA'S</button>
       </nav>
-      <ul class="slot-list" id="slotList"></ul>
-      <button class="reset mono" id="resetBtn">↺ Standaard loadout</button>
-    </section>
-
-    <!-- centre: the operator -->
-    <section class="col col-operator">
-      <div class="op-head" id="opHead"></div>
-      <div class="stage" id="stage">
-        <div class="stage-floor"></div>
-        <div class="figure" id="figure"></div>
-      </div>
-      <div class="op-stats" id="opStats"></div>
+      <div class="main-body" id="mainBody"></div>
     </section>
 
     <!-- right: details of the selected item -->
-    <section class="col col-detail" id="detail"></section>
+    <aside class="col col-detail" id="detail"></aside>
   </main>
 
   <footer class="hints mono">
     <span><kbd>1</kbd>–<kbd id="maxKey">4</kbd> operator</span>
     <span><kbd>Q</kbd> <kbd>E</kbd> tab</span>
-    <span><kbd>↑</kbd> <kbd>↓</kbd> item</span>
+    <span><kbd>←</kbd> <kbd>→</kbd> item</span>
     <span><kbd>SPATIE</kbd> equip</span>
   </footer>
 

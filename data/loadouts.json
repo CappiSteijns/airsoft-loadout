@@ -24,6 +24,14 @@
           "name": "Specna Arms SA-P20 PRIME",
           "type": "rifle",
           "image": "images/sa-p20.png",
+          "mounts": {
+            "optic": [330, -31, 130, 87],
+            "muzzle": [866, 52, 168, 50],
+            "laser": [668, 61, 150, 35],
+            "grip": [600, 100, 80, 60],
+            "mag": [405, 150, 70, 150],
+            "stock": [0, 60, 200, 120]
+          },
           "notes": "HAL ETU · half bronze · high torque",
           "details": {
             "Systeem": "AEG, HAL ETU",

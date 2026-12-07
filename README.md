@@ -17,34 +17,38 @@ Bij de eerste start wordt het voorbeeldbestand daar automatisch neergezet.
 ## Operator toevoegen
 Kopieer een blok in `players` en geef het een eigen `id`, `callsign` en `accent`. De site toont automatisch alle operators (toetsen 1-9).
 
-## Indeling (v2)
-Links staat de lijst met WAPENS / GEAR / EXTRA'S, in het midden de operator en rechts de details van het geselecteerde item.
-Er staan geen labels of lijnen rond de figuur: het geselecteerde item krijgt alleen een ring op de figuur.
+## Indeling
+- Links de profielkaart van de operator (callsign, rol, stats zoals gear-waarde, en hoeveel items er uitgerust zijn).
+- In het midden drie tabs:
+  - **WAPENS**: kies een wapen bovenaan. Het wapen staat groot in beeld (gunsmith) en de uitgeruste attachments zitten op hun echte plek op de foto. Klik op een stip op het wapen of op een slot eronder om een attachment te kiezen.
+  - **GEAR** en **EXTRA'S**: een inventory met kaarten (foto, naam, prijs, aan/uit-schakelaar).
+- Rechts de details van het geselecteerde item: stats, attachments, specs, aankoopdatum en prijs.
 
-## Operator-figuur
-- De figuur is een rustig, donker silhouet. Gedragen gear en het wapen in de handen worden als foto op de figuur gezet.
-- Het eerste uitgeruste lange wapen (rifle, smg, sniper, lmg, shotgun) houdt de operator vast. Zet je dat uit, dan pakt hij het volgende.
-- Op de figuur: helmet, goggles, vest, holster, en op het wapen de attachments optic, muzzle, laser (light) en mag.
-- Zonder foto (of als de foto ontbreekt) tekent de site een donkere vervanger, geen lijntekening.
-- Wil je op de figuur een andere (bijgesneden) foto dan in de lijst? Zet die bij `figImage`, bijvoorbeeld alleen de helm zonder bril en masker.
-- Waar de ring komt volgt uit `type`. Zelf kiezen kan met `"anchor": [0.6, 0.35]` (x en y van 0 tot 1 binnen de figuur).
-- Eigen foto in plaats van de figuur: `"figure": "images/cappi.png"` bij de speler (staande foto, transparante achtergrond, verhouding 1:2,1).
-- Items die niet gedragen worden (battery, charger, gas, ammo, case, tool) krijgen geen ring.
+## Attachments op het wapen
+- Een attachment met foto wordt op de wapenfoto gezet. Gebruik zijaanzichten met een transparante achtergrond.
+- Wil je op het wapen een andere (bijgesneden) foto dan in de lijst? Zet die bij `figImage`.
+- Waar een attachment komt, staat bij het wapen onder `mounts`, in pixels van de wapenfoto: `[x, y, breedte, hoogte]`.
+  Negatieve y betekent boven de foto (bijv. een optic op de rail). Zonder `mounts` gebruikt de site een standaardplek voor een AR-achtig wapen.
+  ```json
+  "mounts": { "optic": [330, -31, 130, 87], "muzzle": [866, 52, 168, 50], "laser": [668, 61, 150, 35] }
+  ```
+- Attachments met "(standaard)" in de naam zitten al op de wapenfoto en worden niet extra getekend.
+- Een flashlight (type `laser` met light/lamp/flash in de naam) geeft een lichtbundel.
 
 ## Foto's toevoegen
 Zet de foto in `images/` in je data-map met de bestandsnaam die in `loadouts.json` bij `image` staat. Zolang een foto ontbreekt, toont de site een icoon.
-Foto's met een transparante achtergrond (PNG) zien er op de figuur het mooist uit.
+Foto's met een transparante achtergrond (PNG) zien er het mooist uit.
 
 ## Equippen en attachments
-- Elk item heeft een schakelaar in de lijst en een EQUIP-knop bij de details, ook met `SPATIE`. Je ziet het direct terug op de figuur.
+- Elk item heeft een schakelaar en een EQUIP-knop bij de details, ook met `SPATIE`.
 - Standaard staat alles aan. Een item standaard uit zetten: `"equipped": false`.
-- Wapens kunnen `attachments` hebben. Per type (optic, muzzle, grip, laser, mag, stock) kan er één tegelijk aan; kies ze onder GUNSMITH:
+- Wapens kunnen `attachments` hebben. Per type (optic, muzzle, grip, laser, mag, stock) kan er één tegelijk aan:
   ```json
   "attachments": [
     { "type": "optic", "name": "Red dot", "image": "images/reddot.png", "equipped": true, "mods": { "Precisie": 10, "Mobiliteit": -2 } }
   ]
   ```
-  `mods` passen de stats-balkjes aan (groen = beter, rood = slechter). Attachments met "(standaard)" in de naam zitten al op het wapen en worden niet extra getekend.
+  `mods` passen de stats-balkjes aan (groen = beter, rood = slechter).
 - Wat je in de site equipt wordt per browser onthouden. Met "↺ Standaard loadout" ga je terug naar wat in het JSON-bestand staat.
 
 ## Deployen met Portainer (Unraid)
