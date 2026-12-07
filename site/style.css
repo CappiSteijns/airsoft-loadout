@@ -404,3 +404,4 @@ kbd { border: 1px solid var(--muted); padding: 0 5px; margin: 0 2px; font-family
   .figure { max-width: 60%; }
   .item-stats { grid-template-columns: 1fr; }
 }
+.callout-img svg { width: 100%; height: 100%; fill: none; stroke: var(--accent); stroke-width: 3; }

@@ -23,6 +23,10 @@ In het midden staat een gestileerde operator met lijnen naar alle items uit LOAD
   Precies plaatsen kan ook met coördinaten: `"anchor": [0.6, 0.35]` (x en y van 0 tot 1 binnen de figuur).
 - Eigen foto in plaats van de figuur: `"figure": "images/cappi.png"` bij de speler. Gebruik een staande foto met transparante achtergrond in verhouding 1:2 (bijv. 600x1200). Zet dan bij de items een `anchor` met coördinaten.
 
+## Foto's toevoegen
+Zet de foto in `images/` in je data-map met de bestandsnaam die in `loadouts.json` bij `image` staat. Zolang een foto ontbreekt, toont de site het icoon.
+Items zonder lijn naar de figuur (niet gedragen): battery, charger, gas, ammo, case, tool. Geef zo'n item een `anchor` als je toch een lijn wilt.
+
 ## Equippen en attachments
 - Elk item heeft een equip-knop (✓ / +), ook met `SPATIE` voor het geselecteerde item. Uitgerust of niet zie je direct terug op de figuur.
 - Standaard staat alles aan. Een item standaard uit zetten: `"equipped": false`.

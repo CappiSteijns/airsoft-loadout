@@ -36,6 +36,8 @@ window.OperatorFigure = {
     <path d="M68 192 L132 192 L133 206 L67 206 Z"/>
     <g data-gear="pistol"><path d="M130 200 L142 200 L140 238 L128 238 Z"/></g>
     <g data-gear="grenade"><rect x="57" y="200" width="12" height="22"/></g>
+    <g data-gear="holster"><path d="M128 206 L131 222 M139 206 L137 222" class="fig-line"/><path d="M125 222 L141 222 L139 266 L127 266 Z"/><path d="M124 236 h18 M125 252 h16" class="fig-line"/></g>
+    <g data-gear="holster-pistol"><path d="M127 214 L139 214 L139 224 L127 224 Z"/></g>
     <g data-gear="medic"><rect x="104" y="230" width="12" height="20"/><path d="M110 236 v8 M106 240 h8" class="fig-line"/></g>
     <rect x="74" y="288" width="20" height="18" rx="3"/><rect x="106" y="288" width="20" height="18" rx="3"/>
     <path d="M72 370 L96 370 L98 392 L64 392 L64 382 Z"/>
@@ -75,6 +77,9 @@ window.OperatorFigure = {
     back:     [0.66, 0.19],
     hip:      [0.68, 0.55],
     belt:     [0.32, 0.53],
+    arm:      [0.30, 0.28],
+    dropleg:  [0.67, 0.62],
+    holsterTop: [0.66, 0.545],
     thigh:    [0.55, 0.60],
     knee:     [0.42, 0.74],
     feet:     [0.42, 0.95]
@@ -90,11 +95,14 @@ window.OperatorFigure = {
 
   longGuns: ["rifle", "smg", "sniper", "lmg", "shotgun"],
 
+  // items that are not worn: listed, but no line to the figure (unless they have an "anchor")
+  offBody: ["battery", "charger", "gas", "ammo", "case", "tool"],
+
   // Where an item sits on the figure when it has no "anchor" of its own
   defaultAnchor(type, used) {
     if (this.longGuns.includes(type)) return used.has("primary") ? "back" : "primary";
     return ({
-      pistol: "hip", helmet: "head", goggles: "face", vest: "chest", optic: "chest",
+      pistol: "hip", holster: "dropleg", uniform: "arm", helmet: "head", goggles: "face", vest: "chest", optic: "chest",
       radio: "shoulder", grenade: "belt", medic: "thigh", tool: "knee", boots: "feet"
     })[type] || "chest";
   }

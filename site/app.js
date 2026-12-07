@@ -26,13 +26,23 @@
     radio:   '<rect x="44" y="18" width="32" height="38" rx="3"/><path d="M52 18V4M50 30h20M50 38h20M50 46h20"/>',
     medic:   '<rect x="30" y="14" width="60" height="36" rx="4"/><path d="M60 22v20M50 32h20"/>',
     tool:    '<path d="M30 46l30-30 8 8-30 30zM66 14l10-8 8 8-8 10"/>',
+    battery: '<rect x="20" y="20" width="72" height="22" rx="3"/><path d="M92 26h8v10h-8M34 31h10M39 26v10M64 31h10"/>',
+    charger: '<rect x="30" y="12" width="56" height="38" rx="4"/><rect x="38" y="18" width="26" height="12"/><path d="M86 30h14l6 10M44 40h6M58 40h6"/>',
+    gas:     '<path d="M46 16h28v38H46z"/><path d="M52 16v-6h16v6M60 10V4h10"/><path d="M50 30h20"/>',
+    ammo:    '<path d="M36 14h48l4 8v32H32V22z"/><circle cx="52" cy="38" r="4"/><circle cx="64" cy="38" r="4"/><circle cx="58" cy="30" r="4"/>',
+    case:    '<rect x="8" y="18" width="104" height="30" rx="4"/><path d="M48 18v-6h24v6M8 33h104"/>',
+    uniform: '<path d="M40 8l20 8 20-8 22 14-8 14-10-6v26H36V30l-10 6-8-14z"/><path d="M60 16v38"/>',
+    holster: '<path d="M44 8h30l-4 38H48z"/><path d="M40 20h40M40 34h40"/><path d="M52 8V2h14v6"/>',
     default: '<rect x="34" y="12" width="52" height="40"/><path d="M34 12l52 40M86 12L34 52"/>'
   };
   const icon = (t) => `<svg viewBox="0 0 120 60">${ICONS[t] || ICONS.default}</svg>`;
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const resolve = (src) => /^(https?:)?\/\//.test(src) || src.startsWith("/") ? src : `data/${src}`;
-  const img = (src) => src ? `<img src="${esc(resolve(src))}" alt="" loading="lazy">` : null;
-  const visual = (it) => img(it.image) || icon(it.type);
+  // a photo with the type icon as fallback, so a missing file just shows the icon
+  const img = (src, type) => src
+    ? `<img src="${esc(resolve(src))}" alt="" loading="lazy" onerror="this.nextElementSibling.style.display='';this.remove()">${icon(type).replace("<svg ", '<svg style="display:none" ')}`
+    : null;
+  const visual = (it) => img(it.image, it.type) || icon(it.type);
   const $ = (id) => document.getElementById(id);
 
   let data, state = { p: 0, tab: "loadout", i: 0 };
@@ -208,8 +218,8 @@
             ${g.list.map(({ a, j }) => {
               const eq = isAttEquipped(p, state.i, j);
               const modTxt = Object.entries(a.mods || {}).map(([k, v]) => `<span class="${v > 0 ? "up" : "down"}">${v > 0 ? "+" : ""}${esc(v)} ${esc(k)}</span>`).join("");
-              return `<button class="att-chip ${eq ? "on" : ""} ${j === flashAtt ? "flash" : ""}" data-att="${j}">
-                <span class="att-icon">${img(a.image) || icon(a.type)}</span>
+              return `<button class="att-chip ${eq ? "on" : ""} ${j === flashAtt ? "flash" : ""}" data-att="${j}" title="${esc(Object.entries(a.details || {}).map(([k, v]) => `${k}: ${v}`).join("\n"))}">
+                <span class="att-icon">${visual(a)}</span>
                 <span class="att-text"><span class="att-name">${esc(a.name)}</span>${modTxt ? `<span class="att-mods mono">${modTxt}</span>` : ""}</span>
                 <span class="att-check">${eq ? "✓" : "+"}</span>
               </button>`;
@@ -246,7 +256,10 @@
       TABS.forEach((tab) => (p[tab] || []).forEach((it, i) => { if (isEquipped(p, tab, i)) have.add(it.type); }));
       svg.querySelectorAll("[data-gear]").forEach((g) => {
         const t = g.dataset.gear;
-        const show = t === "gun" ? gunIdx >= 0 : have.has(t);
+        const show = t === "gun" ? gunIdx >= 0
+          : t === "pistol" ? have.has("pistol") && !have.has("holster")
+          : t === "holster-pistol" ? have.has("pistol") && have.has("holster")
+          : have.has(t);
         g.classList.toggle("hidden", !show);
       });
       // gun photo and attachments on the figure
@@ -254,7 +267,10 @@
       const gun = gunIdx >= 0 ? p.loadout[gunIdx] : null;
       const src = gun && gun.image ? resolve(gun.image) : "";
       photo.style.display = src ? "" : "none";
-      if (src && photo.getAttribute("href") !== src) photo.setAttribute("href", src);
+      if (src && photo.getAttribute("href") !== src) {
+        photo.onerror = () => { photo.style.display = "none"; svg.querySelector(".fig-gun-base").classList.remove("hidden"); };
+        photo.setAttribute("href", src);
+      }
       svg.querySelector(".fig-gun-base").classList.toggle("hidden", !!src);
       const onTypes = new Set(gun ? equippedAtts(p, gunIdx).map(({ a }) => a.type) : []);
       svg.querySelectorAll("[data-att]").forEach((g) => {
@@ -266,13 +282,16 @@
 
     // callouts: every equipped item, plus the attachments on the drawn gun
     const used = new Set();
+    const holsterOn = TABS.some((tab) => (p[tab] || []).some((it, i) => it.type === "holster" && isEquipped(p, tab, i)));
     callouts = [];
     TABS.forEach((tab) => (p[tab] || []).forEach((it, i) => {
       if (!isEquipped(p, tab, i)) return;
+      if (!it.anchor && FIG.offBody.includes(it.type)) return;
       let a = it.anchor;
       if (!Array.isArray(a)) {
         let name = a && FIG.anchors[a] ? a : FIG.defaultAnchor(it.type, used);
         if (tab === "loadout" && FIG.longGuns.includes(it.type)) name = i === gunIdx ? "primary" : "back";
+        if (it.type === "pistol" && holsterOn && !it.anchor) name = "holsterTop";
         used.add(name);
         a = FIG.anchors[name];
       }
@@ -286,7 +305,7 @@
     drawLines = animate;
     $("callouts").innerHTML = callouts.map((c, n) => `
       <button class="callout ${c.att != null ? "att" : ""}" data-n="${n}" style="--i:${n}">
-        ${c.it.image ? `<span class="callout-img">${img(c.it.image)}</span>` : ""}
+        ${c.it.image ? `<span class="callout-img">${img(c.it.image, c.it.type)}</span>` : ""}
         <span class="callout-txt">
           <span class="callout-slot mono">${c.att != null ? "ATT · " : ""}${esc(c.it.slot || ATT_LABEL[c.it.type] || c.tab)}</span>
           <span class="callout-name">${esc(c.it.name)}</span>

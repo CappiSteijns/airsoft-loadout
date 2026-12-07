@@ -12,11 +12,11 @@
       "role": "Assault",
       "accent": "#c6ff3d",
       "photo": "",
-      "bio": "Voorbeeldtekst. Vervang dit door een korte beschrijving van de speler.",
+      "bio": "Speelt sinds 2018. Main: Specna Arms SA-P22 PRIME in half bronze.",
       "stats": {
-        "Games": 24,
-        "Ervaring": "3 jaar",
-        "Favoriete veld": "CQB"
+        "Ervaring": "sinds 2018",
+        "Favoriete veld": "CQB",
+        "Gear waarde": "€ 1263,31"
       },
       "loadout": [
         {
@@ -34,7 +34,9 @@
             "Gewicht": "2740 g",
             "Binnenloop": "370 mm, 6,02 mm",
             "Hop-up": "TDC Magnus",
-            "Mags": "2x S-MAG mid-cap 125"
+            "Mags": "2x S-MAG mid-cap 125",
+            "Gekocht": "23-07-2025 · Gunfire.com",
+            "Prijs": "€ 350,51"
           },
           "stats": {
             "Bereik": 80,
@@ -44,120 +46,221 @@
           },
           "attachments": [
             {
-              "type": "optic",
-              "name": "Red dot (placeholder)",
-              "image": "",
-              "mods": {
-                "Precisie": 10,
-                "Mobiliteit": -2
-              },
-              "equipped": true
-            },
-            {
-              "type": "optic",
-              "name": "Holo sight (placeholder)",
-              "image": "",
-              "mods": {
-                "Precisie": 12,
-                "Mobiliteit": -4
-              }
-            },
-            {
-              "type": "muzzle",
-              "name": "Mock suppressor (placeholder)",
-              "image": "",
-              "mods": {
-                "Mobiliteit": -6,
-                "Precisie": 3
-              }
-            },
-            {
               "type": "grip",
               "name": "Angled foregrip (standaard)",
               "image": "",
+              "equipped": true,
               "mods": {
                 "Precisie": 4
-              },
-              "equipped": true
-            },
-            {
-              "type": "grip",
-              "name": "Vertical grip (placeholder)",
-              "image": "",
-              "mods": {
-                "Precisie": 6,
-                "Mobiliteit": -3
-              }
-            },
-            {
-              "type": "laser",
-              "name": "Tactical light (placeholder)",
-              "image": "",
-              "mods": {
-                "Mobiliteit": -2
               }
             },
             {
               "type": "mag",
-              "name": "Hi-cap mag 300 BB's (placeholder)",
+              "name": "2x S-MAG mid-cap 125 (standaard)",
               "image": "",
+              "equipped": true,
+              "mods": {}
+            },
+            {
+              "type": "mag",
+              "name": "M4 FMAG set FDE (3x)",
+              "image": "images/m4-fmag-fde.png",
               "mods": {
-                "Vuursnelheid": 5,
-                "Mobiliteit": -4
+                "Vuursnelheid": 3
+              },
+              "details": {
+                "Gekocht": "22-08-2018 · QTAC Airsoft",
+                "Prijs": "€ 29,70 (3x)"
+              }
+            }
+          ]
+        },
+        {
+          "slot": "Secondary",
+          "name": "G&G CM16 R8",
+          "type": "rifle",
+          "image": "images/cm16-r8.png",
+          "notes": "Oudere AEG, met FPS-downgrade van QTAC (aanname: de 'Downgrade Replica' hoort bij dit wapen).",
+          "details": {
+            "Systeem": "AEG",
+            "Merk": "G&G Armament",
+            "Accu": "9.6V 1600mAh NiMH",
+            "Gekocht": "03-08-2018 · QTAC Airsoft",
+            "Prijs": "€ 209,90",
+            "Downgrade": "€ 29,90"
+          },
+          "stats": {
+            "Bereik": 60,
+            "Vuursnelheid": 70,
+            "Mobiliteit": 70,
+            "Precisie": 60
+          },
+          "attachments": [
+            {
+              "type": "mag",
+              "name": "GR16 G&G magazijnen (5-pack)",
+              "image": "images/gr16-mag.png",
+              "equipped": true,
+              "mods": {},
+              "details": {
+                "Gekocht": "03-08-2018 · QTAC Airsoft",
+                "Prijs": "€ 57,90"
               }
             }
           ]
         },
         {
           "slot": "Sidearm",
-          "name": "Tokyo Marui Glock 17 (placeholder)",
+          "name": "Hi-Capa 5.1 Full Metal Dragon",
           "type": "pistol",
-          "image": "",
+          "image": "images/hicapa-dragon.png",
           "details": {
-            "Systeem": "GBB",
-            "Gas": "Green gas",
-            "Mags": "3x"
+            "Systeem": "GBB, CO2",
+            "Body": "Full metal",
+            "Gekocht": "15-04-2019 · QTAC Airsoft",
+            "Prijs": "€ 122,90"
           },
           "stats": {
-            "Bereik": 35,
-            "Vuursnelheid": 50,
-            "Mobiliteit": 95,
-            "Precisie": 55
-          }
+            "Bereik": 40,
+            "Vuursnelheid": 55,
+            "Mobiliteit": 90,
+            "Precisie": 60
+          },
+          "attachments": [
+            {
+              "type": "mag",
+              "name": "Hi-Capa 5.1 magazijn GBB 31 BB's",
+              "image": "images/hicapa-mag.png",
+              "equipped": true,
+              "mods": {},
+              "details": {
+                "Gekocht": "19-04-2019 · QTAC Airsoft",
+                "Prijs": "€ 26,90"
+              }
+            }
+          ]
         }
       ],
       "gear": [
         {
-          "slot": "Vest",
-          "name": "Plate carrier (placeholder)",
-          "type": "vest",
-          "notes": "Multicam"
+          "slot": "Helm",
+          "name": "FAST Helm PJ - Tan",
+          "type": "helmet",
+          "image": "images/fast-helm-tan.png",
+          "details": {
+            "Gekocht": "18-04-2019 · QTAC Airsoft",
+            "Prijs": "€ 49,90"
+          }
         },
         {
-          "slot": "Helm",
-          "name": "FAST helm (placeholder)",
-          "type": "helmet",
-          "notes": "Met rails"
+          "slot": "Vest",
+          "name": "Sentry Plate Carrier OD",
+          "type": "vest",
+          "image": "images/sentry-plate-carrier-od.png",
+          "details": {
+            "Gekocht": "22-08-2018 · QTAC Airsoft",
+            "Prijs": "€ 61,90"
+          }
+        },
+        {
+          "slot": "Kleding",
+          "name": "Combat Shirt - Woodland",
+          "type": "uniform",
+          "image": "images/combat-shirt-woodland.png",
+          "details": {
+            "Gekocht": "22-08-2018 · QTAC Airsoft",
+            "Prijs": "€ 36,90"
+          }
+        },
+        {
+          "slot": "Holster",
+          "name": "Dropleg Holster Black",
+          "type": "holster",
+          "image": "images/dropleg-holster.png",
+          "details": {
+            "Gekocht": "15-04-2019 · QTAC Airsoft",
+            "Prijs": "€ 23,90"
+          }
         },
         {
           "slot": "Bescherming",
           "name": "Full-seal bril (placeholder)",
           "type": "goggles",
-          "notes": ""
+          "notes": "Stond niet in het aankoopoverzicht. Vul in wat je gebruikt."
         }
       ],
       "extras": [
         {
-          "slot": "Pyro",
-          "name": "Rookgranaat (placeholder)",
-          "type": "grenade",
-          "notes": "2 stuks"
+          "slot": "Accu",
+          "name": "Novritsch LiPo V1 11.1V 1450mAh 30C stick",
+          "type": "battery",
+          "image": "images/lipo-1450.png",
+          "notes": "Voor de SA-P22",
+          "details": {
+            "Gekocht": "06-08-2025 · Novritsch",
+            "Prijs": "€ 38,00 (2x)"
+          }
         },
         {
-          "slot": "Comms",
-          "name": "Baofeng radio (placeholder)",
-          "type": "radio",
-          "notes": ""
+          "slot": "Accu",
+          "name": "9.6V 1600mAh NiMH (universal)",
+          "type": "battery",
+          "image": "images/nimh-9v6-1600.png",
+          "notes": "Voor de CM16",
+          "details": {
+            "Gekocht": "03-08-2018 · QTAC Airsoft",
+            "Prijs": "€ 49,80 (2x)"
+          }
+        },
+        {
+          "slot": "Lader",
+          "name": "Super Peak Charger",
+          "type": "charger",
+          "image": "images/super-peak-charger.png",
+          "details": {
+            "Gekocht": "10-08-2018 · QTAC Airsoft",
+            "Prijs": "€ 34,90"
+          }
+        },
+        {
+          "slot": "Gas",
+          "name": "Nuprol 2.0 Premium gas",
+          "type": "gas",
+          "image": "images/nuprol-gas.png",
+          "details": {
+            "Gekocht": "15-04-2019 · QTAC Airsoft",
+            "Prijs": "€ 11,90"
+          }
+        },
+        {
+          "slot": "BB's",
+          "name": "0.25g Xtreme Precision",
+          "type": "ammo",
+          "image": "images/bbs-025.png",
+          "details": {
+            "Gekocht": "03-08-2018 · QTAC Airsoft",
+            "Prijs": "€ 59,60 (4x)"
+          }
+        },
+        {
+          "slot": "Tool",
+          "name": "NP XL Speedloader - Black",
+          "type": "tool",
+          "image": "images/np-xl-speedloader.png",
+          "details": {
+            "Gekocht": "22-08-2018 · QTAC Airsoft",
+            "Prijs": "€ 13,90"
+          }
+        },
+        {
+          "slot": "Opslag",
+          "name": "Wapenkoffer 110 cm",
+          "type": "case",
+          "image": "images/wapenkoffer.png",
+          "details": {
+            "Gekocht": "03-08-2018 · QTAC Airsoft",
+            "Prijs": "€ 54,90"
+          }
         }
       ]
     },
