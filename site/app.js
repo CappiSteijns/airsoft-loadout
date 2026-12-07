@@ -281,9 +281,9 @@
       // product photos on the figure: equipped gear and the drawn gun's attachments
       const photos = {};
       TABS.forEach((tab) => (p[tab] || []).forEach((it, i) => {
-        if (it.image && isEquipped(p, tab, i) && !photos["gear:" + it.type]) photos["gear:" + it.type] = it.image;
+        if (it.image && isEquipped(p, tab, i) && !photos["gear:" + it.type]) photos["gear:" + it.type] = it.figImage || it.image;
       }));
-      if (gun) equippedAtts(p, gunIdx).forEach(({ a }) => { if (a.image) photos["att:" + a.type] = a.image; });
+      if (gun) equippedAtts(p, gunIdx).forEach(({ a }) => { if (a.image) photos["att:" + a.type] = a.figImage || a.image; });
       svg.querySelectorAll("[data-gear], [data-att]").forEach((g) => {
         const ph = [...g.children].find((c) => c.classList.contains("ph"));
         if (!ph) return;

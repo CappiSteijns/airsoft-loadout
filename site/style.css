@@ -381,7 +381,7 @@ kbd { border: 1px solid var(--muted); padding: 0 5px; margin: 0 2px; font-family
 @keyframes float { 50% { transform: translateY(-10px); } }
 
 @media (prefers-reduced-motion: reduce) {
-  .bg-grid, .bg-scan::after, .figure::after, .item-visual img, .item-visual svg, .stage-ring { animation: none !important; }
+  .bg-grid, .bg-scan::after, .figure::after, .figure.enter, .item-visual img, .item-visual svg, .stage-ring { animation: none !important; }
 }
 
 /* ---------- responsive ---------- */
@@ -417,14 +417,14 @@ kbd { border: 1px solid var(--muted); padding: 0 5px; margin: 0 2px; font-family
 
 /* ---------- v4: calmer figure — hotspots instead of permanent labels ---------- */
 .callout.hotspot {
-  width: 14px; height: 14px; padding: 0; border-radius: 50%;
+  width: 11px; height: 11px; padding: 0; border-radius: 50%;
   transform: translate(-50%, -50%);
   background: rgba(8, 11, 10, .85); border: 1.5px solid var(--accent) !important;
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
   animation: none;
 }
 .callout.hotspot > * { display: none; }
-.callout.hotspot.att { width: 10px; height: 10px; border-style: solid !important; opacity: .75; }
+.callout.hotspot.att { width: 8px; height: 8px; border-style: solid !important; opacity: .75; }
 .callout.hotspot:hover { transform: translate(-50%, -50%) scale(1.35); background: var(--accent); z-index: 5; }
 .callout.hotspot::after {
   content: attr(data-tip); position: absolute; top: 50%; transform: translateY(-50%);

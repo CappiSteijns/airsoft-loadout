@@ -28,9 +28,9 @@ window.OperatorFigure = {
     <g data-gear="helmet">
       <path d="M80 52 C78 30 88 16 100 16 C112 16 122 30 120 52 L116 54 L84 54 Z"/>
       <path d="M86 26 h28 M82 40 h6 M112 40 h6" class="fig-line"/>
-      <image class="ph" x="74" y="6" width="52" height="52" preserveAspectRatio="xMidYMid meet"/>
+      <image class="ph" x="77" y="12" width="46" height="29" preserveAspectRatio="xMidYMid meet"/>
     </g>
-    <g data-gear="goggles"><rect x="86" y="45" width="28" height="10" rx="2"/><image class="ph" x="81" y="38" width="38" height="22" preserveAspectRatio="xMidYMid meet"/></g>
+    <g data-gear="goggles"><rect x="86" y="45" width="28" height="10" rx="2"/><image class="ph" x="84" y="38" width="32" height="18.5" preserveAspectRatio="xMidYMid meet"/></g>
     <g data-gear="vest">
       <path d="M72 82 L128 82 L126 168 L74 168 Z"/>
       <path d="M76 72 L84 82 M124 72 L116 82 M78 100 h44 M78 112 h44" class="fig-line"/>
@@ -74,8 +74,8 @@ window.OperatorFigure = {
 </svg>`,
 
   anchors: {
-    head:     [0.50, 0.07],
-    face:     [0.50, 0.125],
+    head:     [0.40, 0.045],
+    face:     [0.60, 0.12],
     chest:    [0.50, 0.30],
     shoulder: [0.33, 0.24],
     primary:  [0.57, 0.33],
