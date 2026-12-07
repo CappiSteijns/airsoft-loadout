@@ -179,8 +179,7 @@
           "details": {
             "Gekocht": "18-04-2019 · QTAC Airsoft",
             "Prijs": "€ 49,90"
-          },
-          "figImage": "images/fast-helm-fig.png"
+          }
         },
         {
           "slot": "Vest",
@@ -216,8 +215,7 @@
           "slot": "Bescherming",
           "name": "Full-seal goggles - grijze lens",
           "type": "goggles",
-          "image": "images/goggles.png",
-          "figImage": "images/goggles-fig.png"
+          "image": "images/goggles.png"
         }
       ],
       "extras": [

@@ -27,8 +27,6 @@ In het midden staat een gestileerde operator met lijnen naar alle items uit LOAD
 Zet de foto in `images/` in je data-map met de bestandsnaam die in `loadouts.json` bij `image` staat. Zolang een foto ontbreekt, toont de site het icoon.
 Items zonder lijn naar de figuur (niet gedragen): battery, charger, gas, ammo, case, tool. Geef zo'n item een `anchor` als je toch een lijn wilt.
 
-Wil je op de figuur een andere (bijgesneden) foto dan in de lijst? Zet die bij `figImage`, bijvoorbeeld een helm zonder kinriem.
-
 ## Equippen en attachments
 - Elk item heeft een equip-knop (✓ / +), ook met `SPATIE` voor het geselecteerde item. Uitgerust of niet zie je direct terug op de figuur.
 - Standaard staat alles aan. Een item standaard uit zetten: `"equipped": false`.
@@ -40,7 +38,7 @@ Wil je op de figuur een andere (bijgesneden) foto dan in de lijst? Zet die bij `
   ```
   `mods` passen de stats-balkjes aan (groen = beter, rood = slechter).
 - Wat je in de site equipt wordt per browser onthouden. De standaard komt uit het JSON-bestand en met "Reset loadout" ga je daar weer naar terug.
-- Heeft het eerste uitgeruste geweer een `image`, dan staat die foto ook in de handen van de figuur.
+- De figuur is bewust line-art in hologram-stijl: uitgeruste gear en attachments worden getekend, foto's staan in de lijsten en het detailpaneel.
 
 ## Deployen met Portainer (Unraid)
 1. Portainer > Stacks > Add stack > **Repository**.
