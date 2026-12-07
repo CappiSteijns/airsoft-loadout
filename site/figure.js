@@ -30,12 +30,12 @@ window.OperatorFigure = {
       <rect x="79" y="31" width="6" height="11" rx="1"/><rect x="115" y="31" width="6" height="11" rx="1"/>
       <rect x="95" y="15" width="10" height="7" rx="1"/>
       <path d="M86 24 Q100 18 114 24 M80.5 34 h3 M80.5 38 h3 M116.5 34 h3 M116.5 38 h3" class="fig-line"/>
-      <image class="ph" x="73" y="16.5" width="54" height="23.1" preserveAspectRatio="xMidYMax meet"/>
+      <image class="ph" x="79" y="14.7" width="42" height="23.4" preserveAspectRatio="xMidYMax meet"/>
     </g>
     <g data-gear="goggles">
       <path d="M84 41 h32 v10 q-6 4 -12 0 l-4 -3 l-4 3 q-6 4 -12 0 Z"/>
       <path d="M87 43.5 h26 M84 45 L80 44 M116 45 L120 44" class="fig-line"/>
-      <image class="ph" x="85" y="39.5" width="30" height="17.5" preserveAspectRatio="xMidYMid meet"/>
+      <image class="ph" x="85" y="32.5" width="30" height="17.3" preserveAspectRatio="xMidYMid meet"/>
     </g>
     <g data-gear="vest">
       <path d="M72 82 L128 82 L126 168 L74 168 Z"/>
