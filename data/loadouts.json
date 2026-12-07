@@ -1,0 +1,119 @@
+{
+  "squad": {
+    "name": "TASKFORCE PLACEHOLDER",
+    "tagline": "Airsoft squad // 3 operators",
+    "logo": ""
+  },
+  "players": [
+    {
+      "id": "alpha",
+      "callsign": "CAPPISTEIJNS",
+      "name": "Cappi",
+      "role": "Assault",
+      "accent": "#c6ff3d",
+      "photo": "",
+      "bio": "Voorbeeldtekst. Vervang dit door een korte beschrijving van de speler.",
+      "stats": { "Games": 24, "Ervaring": "3 jaar", "Favoriete veld": "CQB" },
+      "loadout": [
+        {
+          "slot": "Primary",
+          "name": "Specna Arms M4 (placeholder)",
+          "type": "rifle",
+          "image": "",
+          "details": { "Systeem": "AEG", "FPS": "350", "Hop-up": "Maple Leaf", "Mags": "4x mid-cap" },
+          "stats": { "Bereik": 70, "Vuursnelheid": 80, "Mobiliteit": 65, "Precisie": 70 }
+        },
+        {
+          "slot": "Sidearm",
+          "name": "Tokyo Marui Glock 17 (placeholder)",
+          "type": "pistol",
+          "image": "",
+          "details": { "Systeem": "GBB", "Gas": "Green gas", "Mags": "3x" },
+          "stats": { "Bereik": 35, "Vuursnelheid": 50, "Mobiliteit": 95, "Precisie": 55 }
+        }
+      ],
+      "gear": [
+        { "slot": "Vest", "name": "Plate carrier (placeholder)", "type": "vest", "notes": "Multicam" },
+        { "slot": "Helm", "name": "FAST helm (placeholder)", "type": "helmet", "notes": "Met rails" },
+        { "slot": "Optic", "name": "Red dot (placeholder)", "type": "optic", "notes": "" },
+        { "slot": "Bescherming", "name": "Full-seal bril (placeholder)", "type": "goggles", "notes": "" }
+      ],
+      "extras": [
+        { "slot": "Pyro", "name": "Rookgranaat (placeholder)", "type": "grenade", "notes": "2 stuks" },
+        { "slot": "Comms", "name": "Baofeng radio (placeholder)", "type": "radio", "notes": "" }
+      ]
+    },
+    {
+      "id": "bravo",
+      "callsign": "GHOST",
+      "name": "Speler 2 (placeholder)",
+      "role": "Marksman",
+      "accent": "#ffb000",
+      "photo": "",
+      "bio": "Voorbeeldtekst. Vervang dit door een korte beschrijving van de speler.",
+      "stats": { "Games": 18, "Ervaring": "2 jaar", "Favoriete veld": "Woodland" },
+      "loadout": [
+        {
+          "slot": "Primary",
+          "name": "Novritsch SSG10 (placeholder)",
+          "type": "sniper",
+          "image": "",
+          "details": { "Systeem": "Spring", "FPS": "500", "Scope": "3-9x40" },
+          "stats": { "Bereik": 95, "Vuursnelheid": 15, "Mobiliteit": 40, "Precisie": 95 }
+        },
+        {
+          "slot": "Secondary",
+          "name": "MP5 (placeholder)",
+          "type": "smg",
+          "image": "",
+          "details": { "Systeem": "AEG", "FPS": "330" },
+          "stats": { "Bereik": 50, "Vuursnelheid": 85, "Mobiliteit": 85, "Precisie": 60 }
+        }
+      ],
+      "gear": [
+        { "slot": "Camo", "name": "Ghillie suit (placeholder)", "type": "vest", "notes": "" },
+        { "slot": "Optic", "name": "Scope 3-9x40 (placeholder)", "type": "optic", "notes": "" },
+        { "slot": "Bescherming", "name": "Mesh masker (placeholder)", "type": "goggles", "notes": "" }
+      ],
+      "extras": [
+        { "slot": "Tool", "name": "Rangefinder (placeholder)", "type": "tool", "notes": "" }
+      ]
+    },
+    {
+      "id": "charlie",
+      "callsign": "HAMMER",
+      "name": "Speler 3 (placeholder)",
+      "role": "Support",
+      "accent": "#3dd6ff",
+      "photo": "",
+      "bio": "Voorbeeldtekst. Vervang dit door een korte beschrijving van de speler.",
+      "stats": { "Games": 30, "Ervaring": "4 jaar", "Favoriete veld": "Speedsoft" },
+      "loadout": [
+        {
+          "slot": "Primary",
+          "name": "M249 (placeholder)",
+          "type": "lmg",
+          "image": "",
+          "details": { "Systeem": "AEG", "FPS": "380", "Box mag": "2500 BB's" },
+          "stats": { "Bereik": 75, "Vuursnelheid": 95, "Mobiliteit": 30, "Precisie": 55 }
+        },
+        {
+          "slot": "Sidearm",
+          "name": "Hi-Capa 5.1 (placeholder)",
+          "type": "pistol",
+          "image": "",
+          "details": { "Systeem": "GBB" },
+          "stats": { "Bereik": 40, "Vuursnelheid": 55, "Mobiliteit": 90, "Precisie": 60 }
+        }
+      ],
+      "gear": [
+        { "slot": "Vest", "name": "Chest rig (placeholder)", "type": "vest", "notes": "" },
+        { "slot": "Helm", "name": "Boonie hat (placeholder)", "type": "helmet", "notes": "" }
+      ],
+      "extras": [
+        { "slot": "Pyro", "name": "Impact granaat (placeholder)", "type": "grenade", "notes": "" },
+        { "slot": "Medic", "name": "Medic pouch (placeholder)", "type": "medic", "notes": "" }
+      ]
+    }
+  ]
+}

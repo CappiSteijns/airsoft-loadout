@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Squad Loadout</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="bg-scan"></div>
+  <div class="bg-vignette"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" id="squadLogo"></div>
+      <div>
+        <div class="brand-name" id="squadName">LOADING…</div>
+        <div class="brand-tag mono" id="squadTag"></div>
+      </div>
+    </div>
+    <div class="topbar-right mono">
+      <span id="clock">--:--:--</span>
+      <button class="icon-btn" id="soundBtn" title="Geluid aan/uit">SFX: UIT</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="panel operators">
+      <div class="panel-title">OPERATORS</div>
+      <ul id="operatorList"></ul>
+      <div class="operator-info" id="operatorInfo"></div>
+    </aside>
+
+    <section class="showcase" id="showcase">
+      <div class="callsign-wrap">
+        <div class="role mono" id="opRole"></div>
+        <h1 class="callsign glitch" id="opCallsign" data-text=""></h1>
+        <div class="opname" id="opName"></div>
+      </div>
+      <div class="item-stage" id="itemStage"></div>
+    </section>
+
+    <aside class="panel slots">
+      <nav class="tabs" id="tabs">
+        <button data-tab="loadout">LOADOUT</button>
+        <button data-tab="gear">GEAR</button>
+        <button data-tab="extras">EXTRA'S</button>
+      </nav>
+      <ul class="slot-list" id="slotList"></ul>
+    </aside>
+  </main>
+
+  <footer class="hints mono">
+    <span><kbd>1</kbd>-<kbd>3</kbd> operator</span>
+    <span><kbd>Q</kbd>/<kbd>E</kbd> tab</span>
+    <span><kbd>↑</kbd>/<kbd>↓</kbd> item</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

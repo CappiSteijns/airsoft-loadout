@@ -1,0 +1,11 @@
+services:
+  airsoft-loadout:
+    build: .
+    image: airsoft-loadout:latest
+    container_name: airsoft-loadout
+    ports:
+      - "8088:80"
+    volumes:
+      # Pas hier je loadouts.json en foto's aan op je Unraid share
+      - /mnt/user/appdata/airsoft-loadout:/usr/share/nginx/html/data
+    restart: unless-stopped
