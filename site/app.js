@@ -256,6 +256,7 @@
       const fromHash = data.players.findIndex((p) => p.id === location.hash.slice(1));
       state.p = fromHash >= 0 ? fromHash : 0;
       updateSoundBtn(); renderSquad(); renderTabs();
+      $("maxKey").textContent = Math.min(9, data.players.length);
       renderOperators(); renderOperatorInfo(); renderHeader(); renderSlots(); renderItem(); renderFigure(); markCallouts();
       document.fonts && document.fonts.ready.then(layoutCallouts);
     })

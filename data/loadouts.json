@@ -1,7 +1,7 @@
 {
   "squad": {
     "name": "TASKFORCE PLACEHOLDER",
-    "tagline": "Airsoft squad // 3 operators",
+    "tagline": "Airsoft squad // 4 operators",
     "logo": ""
   },
   "players": [
@@ -21,26 +21,26 @@
       "loadout": [
         {
           "slot": "Primary",
-          "name": "Specna Arms SA-P20 PRIME",
+          "name": "Specna Arms SA-P22 PRIME",
           "type": "rifle",
-          "image": "",
-          "notes": "HAL ETU · half bronze · high torque. Specs van een webshop overgenomen, check of ze kloppen met jouw exemplaar.",
+          "image": "images/sa-p22.png",
+          "notes": "HAL ETU · half bronze · high torque. Specs van een webshop, check of ze kloppen met jouw exemplaar.",
           "details": {
             "Systeem": "AEG, HAL ETU",
             "Gearbox": "Aether V2, 16:1 staal",
             "Motor": "22TPA high torque",
-            "Kracht": "± 1,7 J (0,20 g)",
-            "Lengte": "750-830 mm",
-            "Gewicht": "2685 g",
-            "Binnenloop": "300 mm, 6,02 mm",
+            "Kracht": "± 1,8 J (440 FPS)",
+            "Lengte": "800-890 mm",
+            "Gewicht": "2740 g",
+            "Binnenloop": "370 mm, 6,02 mm",
             "Hop-up": "TDC Magnus",
-            "Mags": "2x mid-cap 125"
+            "Mags": "2x S-MAG mid-cap 125"
           },
           "stats": {
-            "Bereik": 75,
+            "Bereik": 80,
             "Vuursnelheid": 80,
-            "Mobiliteit": 70,
-            "Precisie": 75
+            "Mobiliteit": 65,
+            "Precisie": 80
           }
         },
         {
@@ -251,6 +251,89 @@
           "slot": "Medic",
           "name": "Medic pouch (placeholder)",
           "type": "medic",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "delta",
+      "callsign": "NOMAD",
+      "name": "Fictieve operator",
+      "role": "Breacher",
+      "accent": "#ff5a3d",
+      "photo": "",
+      "bio": "Fictieve operator als voorbeeld. Gespecialiseerd in CQB en als eerste naar binnen.",
+      "stats": {
+        "Games": 12,
+        "Ervaring": "1 jaar",
+        "Favoriete veld": "CQB"
+      },
+      "loadout": [
+        {
+          "slot": "Primary",
+          "name": "Pump shotgun (fictief)",
+          "type": "shotgun",
+          "image": "",
+          "details": {
+            "Systeem": "Gas",
+            "Shells": "3 BB's per schot",
+            "Mags": "4x shell"
+          },
+          "stats": {
+            "Bereik": 35,
+            "Vuursnelheid": 30,
+            "Mobiliteit": 75,
+            "Precisie": 45
+          }
+        },
+        {
+          "slot": "Sidearm",
+          "name": "Compacte GBB pistool (fictief)",
+          "type": "pistol",
+          "image": "",
+          "details": {
+            "Systeem": "GBB",
+            "Gas": "Green gas"
+          },
+          "stats": {
+            "Bereik": 35,
+            "Vuursnelheid": 55,
+            "Mobiliteit": 95,
+            "Precisie": 55
+          }
+        }
+      ],
+      "gear": [
+        {
+          "slot": "Helm",
+          "name": "Bump helm (fictief)",
+          "type": "helmet",
+          "notes": ""
+        },
+        {
+          "slot": "Bescherming",
+          "name": "Full-face masker (fictief)",
+          "type": "goggles",
+          "notes": ""
+        },
+        {
+          "slot": "Vest",
+          "name": "Low-profile plate carrier (fictief)",
+          "type": "vest",
+          "notes": ""
+        }
+      ],
+      "extras": [
+        {
+          "slot": "Pyro",
+          "name": "Flashbang (fictief)",
+          "type": "grenade",
+          "notes": "2 stuks"
+        },
+        {
+          "slot": "Tool",
+          "name": "Breaching tool (fictief)",
+          "type": "tool",
           "notes": ""
         }
       ]
