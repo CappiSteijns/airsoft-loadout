@@ -38,7 +38,8 @@ Items zonder lijn naar de figuur (niet gedragen): battery, charger, gas, ammo, c
   ```
   `mods` passen de stats-balkjes aan (groen = beter, rood = slechter).
 - Wat je in de site equipt wordt per browser onthouden. De standaard komt uit het JSON-bestand en met "Reset loadout" ga je daar weer naar terug.
-- De figuur is bewust line-art in hologram-stijl: uitgeruste gear en attachments worden getekend, foto's staan in de lijsten en het detailpaneel.
+- Uitgeruste gear en attachments met een foto verschijnen als foto op de figuur; zonder foto wordt een lijntekening getoond.
+- Wil je op de figuur een andere (bijgesneden) foto dan in de lijst? Zet die bij `figImage`, bijvoorbeeld alleen de helm zonder bril en masker.
 
 ## Deployen met Portainer (Unraid)
 1. Portainer > Stacks > Add stack > **Repository**.

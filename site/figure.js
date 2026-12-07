@@ -30,22 +30,24 @@ window.OperatorFigure = {
       <rect x="79" y="31" width="6" height="11" rx="1"/><rect x="115" y="31" width="6" height="11" rx="1"/>
       <rect x="95" y="15" width="10" height="7" rx="1"/>
       <path d="M86 24 Q100 18 114 24 M80.5 34 h3 M80.5 38 h3 M116.5 34 h3 M116.5 38 h3" class="fig-line"/>
+      <image class="ph" x="73" y="16.5" width="54" height="23.1" preserveAspectRatio="xMidYMax meet"/>
     </g>
     <g data-gear="goggles">
       <path d="M84 41 h32 v10 q-6 4 -12 0 l-4 -3 l-4 3 q-6 4 -12 0 Z"/>
       <path d="M87 43.5 h26 M84 45 L80 44 M116 45 L120 44" class="fig-line"/>
+      <image class="ph" x="85" y="39.5" width="30" height="17.5" preserveAspectRatio="xMidYMid meet"/>
     </g>
     <g data-gear="vest">
       <path d="M72 82 L128 82 L126 168 L74 168 Z"/>
       <path d="M76 72 L84 82 M124 72 L116 82 M78 100 h44 M78 112 h44" class="fig-line"/>
       <rect x="77" y="140" width="13" height="24"/><rect x="93.5" y="140" width="13" height="24"/><rect x="110" y="140" width="13" height="24"/>
-      
+      <image class="ph" x="64" y="72" width="72" height="100" preserveAspectRatio="xMidYMid meet"/>
     </g>
     <g data-gear="radio"><rect x="61" y="92" width="10" height="26"/><path d="M64 92 V76" class="fig-line"/></g>
     <path d="M68 192 L132 192 L133 206 L67 206 Z"/>
     <g data-gear="pistol"><path d="M130 200 L142 200 L140 238 L128 238 Z"/></g>
     <g data-gear="grenade"><rect x="57" y="200" width="12" height="22"/></g>
-    <g data-gear="holster"><path d="M128 206 L131 222 M139 206 L137 222" class="fig-line"/><path d="M125 222 L141 222 L139 266 L127 266 Z"/><path d="M124 236 h18 M125 252 h16" class="fig-line"/></g>
+    <g data-gear="holster"><path d="M128 206 L131 222 M139 206 L137 222" class="fig-line"/><path d="M125 222 L141 222 L139 266 L127 266 Z"/><path d="M124 236 h18 M125 252 h16" class="fig-line"/><image class="ph" x="118" y="208" width="30" height="62" preserveAspectRatio="xMidYMid meet"/></g>
     <g data-gear="holster-pistol"><path d="M127 214 L139 214 L139 224 L127 224 Z"/></g>
     <g data-gear="medic"><rect x="104" y="230" width="12" height="20"/><path d="M110 236 v8 M106 240 h8" class="fig-line"/></g>
     <rect x="74" y="288" width="20" height="18" rx="3"/><rect x="106" y="288" width="20" height="18" rx="3"/>
@@ -64,12 +66,13 @@ window.OperatorFigure = {
       <path d="M-40 -7 v-4 h52 v4" class="fig-line"/>
       <path d="M8 -2 h40 M8 2 h40" class="fig-line"/>
     </g>
-    <g class="fig-att" data-att="mag"><path d="M-14 7 L-4 7 L4 46 L-8 48 Z"/></g>
-    <g class="fig-att" data-att="optic"><path d="M-36 -8 L-36 -12 L-12 -12 L-12 -8 Z"/><path d="M-20 -12 L-20 -22 L-12 -22 L-12 -12 Z"/><circle cx="-16" cy="-17" r="1.6"/></g>
-    <g class="fig-att" data-att="muzzle"><rect x="81" y="-4.5" width="28" height="9" rx="2"/><path d="M88 -4.5 v9 M95 -4.5 v9 M102 -4.5 v9" class="fig-line"/></g>
-    <g class="fig-att" data-att="grip"><path d="M22 6 L30 6 L34 21 L26 22 Z"/></g>
-    <g class="fig-att" data-att="laser"><rect x="32" y="-13" width="16" height="6" rx="1"/><rect x="47" y="-14" width="5" height="8" rx="1"/><path d="M47 -10 H150" class="fig-beam keep"/><path d="M60 -13 L150 -30 L150 10 L60 -7 Z" class="fig-cone keep"/></g>
-    <g class="fig-att" data-att="stock"><path d="M-80 -8 L-52 -10 L-52 8 L-78 13 Z"/></g>
+    <image class="fig-gun-photo" x="-78" y="-13" width="160" height="55" preserveAspectRatio="xMidYMid meet" style="display:none"/>
+    <g class="fig-att" data-att="mag"><path d="M-14 7 L-4 7 L4 46 L-8 48 Z"/><image class="ph" x="-18" y="6" width="26" height="44" preserveAspectRatio="xMidYMid meet"/></g>
+    <g class="fig-att" data-att="optic"><path d="M-36 -8 L-36 -12 L-12 -12 L-12 -8 Z"/><path d="M-20 -12 L-20 -22 L-12 -22 L-12 -12 Z"/><circle cx="-16" cy="-17" r="1.6"/><image class="ph" x="-40" y="-20" width="32" height="15" preserveAspectRatio="xMidYMid meet"/></g>
+    <g class="fig-att" data-att="muzzle"><rect x="81" y="-4.5" width="28" height="9" rx="2"/><path d="M88 -4.5 v9 M95 -4.5 v9 M102 -4.5 v9" class="fig-line"/><image class="ph" x="72" y="-6" width="36" height="11" preserveAspectRatio="xMidYMid meet"/></g>
+    <g class="fig-att" data-att="grip"><path d="M22 6 L30 6 L34 21 L26 22 Z"/><image class="ph" x="18" y="4" width="20" height="22" preserveAspectRatio="xMidYMid meet"/></g>
+    <g class="fig-att" data-att="laser"><rect x="32" y="-13" width="16" height="6" rx="1"/><rect x="47" y="-14" width="5" height="8" rx="1"/><path d="M47 -10 H150" class="fig-beam keep"/><path d="M60 -1 L150 -18 L150 22 L60 5 Z" class="fig-cone keep"/><image class="ph" x="16" y="-9" width="44" height="14" preserveAspectRatio="xMidYMid meet"/></g>
+    <g class="fig-att" data-att="stock"><path d="M-80 -8 L-52 -10 L-52 8 L-78 13 Z"/><image class="ph" x="-84" y="-12" width="34" height="26" preserveAspectRatio="xMidYMid meet"/></g>
   </g>
   <g class="fig-body">
     <circle cx="121" cy="134" r="6"/><circle cx="74" cy="170" r="6"/>

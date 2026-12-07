@@ -175,11 +175,12 @@
           "slot": "Helm",
           "name": "FAST Helm PJ",
           "type": "helmet",
-          "image": "images/fast-helm.png",
+          "image": "images/fast-helm-front.png",
           "details": {
             "Gekocht": "18-04-2019 · QTAC Airsoft",
             "Prijs": "€ 49,90"
-          }
+          },
+          "figImage": "images/fast-helm-fig.png"
         },
         {
           "slot": "Vest",
@@ -215,7 +216,8 @@
           "slot": "Bescherming",
           "name": "Full-seal goggles - grijze lens",
           "type": "goggles",
-          "image": "images/goggles.png"
+          "image": "images/goggles.png",
+          "figImage": "images/goggles-fig.png"
         }
       ],
       "extras": [
