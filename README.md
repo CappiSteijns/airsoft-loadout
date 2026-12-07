@@ -14,6 +14,15 @@ Bij de eerste start wordt het voorbeeldbestand daar automatisch neergezet.
 - `accent` is de kleur van de speler (hex).
 - Check je JSON bij twijfel op jsonlint.com; een fout geeft een melding op de site.
 
+## Operator toevoegen
+Kopieer een blok in `players` en geef het een eigen `id`, `callsign` en `accent`. De site toont automatisch alle operators (toetsen 1-9).
+
+## Operator-figuur en callouts
+In het midden staat een gestileerde operator met lijnen naar alle items uit LOADOUT, GEAR en EXTRA'S.
+- Waar een item op het lichaam wijst volgt uit `type`. Zelf kiezen kan met `"anchor"`: head, face, chest, shoulder, primary, optic, back, hip, belt, thigh, knee, feet.
+  Precies plaatsen kan ook met coördinaten: `"anchor": [0.6, 0.35]` (x en y van 0 tot 1 binnen de figuur).
+- Eigen foto in plaats van de figuur: `"figure": "images/cappi.png"` bij de speler. Gebruik een staande foto met transparante achtergrond in verhouding 1:2 (bijv. 600x1200). Zet dan bij de items een `anchor` met coördinaten.
+
 ## Deployen met Portainer (Unraid)
 1. Portainer > Stacks > Add stack > **Repository**.
 2. Repository URL: de GitHub repo, Compose path: `docker-compose.yml`.

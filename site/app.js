@@ -107,18 +107,103 @@
     const details = Object.entries(it.details || {});
     stage.innerHTML = `
       <div class="item-visual">${img(it.image) || icon(it.type)}</div>
-      <div class="item-head"><span class="item-slot mono">${esc(it.slot || "")}</span><span class="item-name">${esc(it.name)}</span></div>
-      ${it.notes ? `<div class="item-notes">${esc(it.notes)}</div>` : ""}
-      <div class="item-body">
-        <div>${stats.map(([k, v], i) => `
+      <div class="item-main">
+        <div class="item-head"><span class="item-slot mono">${esc(it.slot || "")}</span><span class="item-name">${esc(it.name)}</span></div>
+        ${it.notes ? `<div class="item-notes">${esc(it.notes)}</div>` : ""}
+        <div class="item-stats">${stats.map(([k, v], i) => `
           <div class="stat" style="--i:${i}">
             <div class="stat-top mono"><span>${esc(k)}</span><span>${esc(v)}</span></div>
             <div class="stat-bar"><i style="--i:${i}" data-w="${Math.max(0, Math.min(100, +v || 0))}"></i></div>
           </div>`).join("")}</div>
-        <div class="details">${details.map(([k, v], i) => `<div class="kv" style="--i:${i}"><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join("")}</div>
-      </div>`;
+      </div>
+      <div class="details">${details.map(([k, v], i) => `<div class="kv" style="--i:${i}"><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join("")}</div>`;
+    stage.classList.remove("enter"); void stage.offsetWidth; stage.classList.add("enter");
     requestAnimationFrame(() => requestAnimationFrame(() =>
       stage.querySelectorAll(".stat-bar i").forEach((b) => (b.style.width = b.dataset.w + "%"))));
+  }
+
+  // ---------- operator figure + callouts ----------
+  const FIG = window.OperatorFigure;
+  let callouts = [], drawLines = false;
+
+  function renderFigure() {
+    const p = player();
+    const fig = $("figure");
+    fig.innerHTML = p.figure ? `<img src="${esc(resolve(p.figure))}" alt="">` : FIG.svg;
+    fig.classList.remove("enter"); void fig.offsetWidth; fig.classList.add("enter");
+
+    // every item of every tab gets a callout; the active tab is highlighted
+    const used = new Set();
+    callouts = [];
+    TABS.forEach((tab) => (p[tab] || []).forEach((it, i) => {
+      let a = it.anchor;
+      if (!Array.isArray(a)) {
+        const name = a && FIG.anchors[a] ? a : FIG.defaultAnchor(it.type, used);
+        used.add(name);
+        a = FIG.anchors[name];
+      }
+      callouts.push({ tab, i, it, ax: +a[0], ay: +a[1] });
+    }));
+    drawLines = true;
+
+    $("callouts").innerHTML = callouts.map((c, n) => `
+      <button class="callout" data-n="${n}" style="--i:${n}">
+        <span class="callout-slot mono">${esc(c.it.slot || c.tab)}</span>
+        <span class="callout-name">${esc(c.it.name)}</span>
+      </button>`).join("");
+    layoutCallouts();
+  }
+
+  function layoutCallouts() {
+    const stage = $("stage"), fig = $("figure");
+    if (!stage || !callouts.length) { $("calloutLines").innerHTML = ""; return; }
+    const S = stage.getBoundingClientRect(), F = fig.getBoundingClientRect();
+    const fx = F.left - S.left, fy = F.top - S.top, fw = F.width, fh = F.height;
+    const narrow = S.width < 640;
+    const els = [...$("callouts").children];
+    const pts = callouts.map((c) => ({ x: fx + c.ax * fw, y: fy + c.ay * fh }));
+
+    // split over left and right, keep each side sorted top to bottom, then push apart
+    const sides = { left: [], right: [] };
+    callouts.forEach((c, n) => {
+      const side = c.ax < 0.5 ? "left" : c.ax > 0.5 ? "right" : (sides.left.length <= sides.right.length ? "left" : "right");
+      sides[side].push(n);
+    });
+    const gap = 50, colW = Math.min(230, Math.max(140, (S.width - fw) / 2 - 50));
+    let lines = "";
+    for (const side of ["left", "right"]) {
+      const list = sides[side].sort((a, b) => pts[a].y - pts[b].y);
+      const ys = list.map((n) => pts[n].y);
+      for (let k = 1; k < ys.length; k++) ys[k] = Math.max(ys[k], ys[k - 1] + gap);
+      const over = ys.length ? ys[ys.length - 1] - (S.height - 24) : 0;
+      if (over > 0) for (let k = ys.length - 1; k >= 0; k--) ys[k] = Math.max(24, Math.min(ys[k] - over, k < ys.length - 1 ? ys[k + 1] - gap : Infinity));
+      list.forEach((n, k) => {
+        const el = els[n], y = ys[k], p = pts[n];
+        el.dataset.side = side;
+        el.style.width = colW + "px";
+        const edge = side === "left" ? fx - 40 : fx + fw + 40;
+        el.style.left = (side === "left" ? edge - colW : edge) + "px";
+        el.style.top = y + "px";
+        const cls = el.classList.contains("active") ? "on" : el.classList.contains("dim") ? "dim" : "";
+        if (narrow) { lines += `<circle class="dot ${cls}" cx="${p.x}" cy="${p.y}" r="3.5"/>`; return; }
+        const elbow = side === "left" ? edge + 14 : edge - 14;
+        lines += `<polyline class="${cls}" style="--i:${n}" points="${edge},${y} ${elbow},${y} ${p.x},${p.y}"/>
+                  <circle class="dot ${cls}" cx="${p.x}" cy="${p.y}" r="3.5"/>`;
+      });
+    }
+    $("calloutLines").setAttribute("viewBox", `0 0 ${S.width} ${S.height}`);
+    $("calloutLines").classList.toggle("draw", drawLines);
+    drawLines = false;
+    $("calloutLines").innerHTML = lines;
+  }
+
+  function markCallouts() {
+    [...$("callouts").children].forEach((el, n) => {
+      const c = callouts[n];
+      el.classList.toggle("active", c.tab === state.tab && c.i === state.i);
+      el.classList.toggle("dim", c.tab !== state.tab);
+    });
+    layoutCallouts();
   }
 
   // ---------- actions ----------
@@ -126,25 +211,32 @@
     if (i < 0 || i >= data.players.length) return;
     state = { p: i, tab: state.tab, i: 0 };
     beep(520, 0.08);
-    renderOperators(); renderOperatorInfo(); renderHeader(); renderSlots(); renderItem();
+    renderOperators(); renderOperatorInfo(); renderHeader(); renderSlots(); renderItem(); renderFigure(); markCallouts();
     location.hash = player().id || i;
   }
   function selectTab(t) {
     if (!TABS.includes(t)) return;
     state.tab = t; state.i = 0; beep(700);
-    renderTabs(); renderSlots(); renderItem();
+    renderTabs(); renderSlots(); renderItem(); markCallouts();
   }
   function selectItem(i) {
     const n = items().length;
     if (!n) return;
     state.i = (i + n) % n; beep(1100, 0.03);
-    renderSlots(); renderItem();
+    renderSlots(); renderItem(); markCallouts();
   }
 
   $("operatorList").addEventListener("click", (e) => { const c = e.target.closest(".op-card"); if (c) selectPlayer(+c.dataset.i); });
   $("slotList").addEventListener("click", (e) => { const c = e.target.closest(".slot"); if (c) selectItem(+c.dataset.i); });
+  $("callouts").addEventListener("click", (e) => {
+    const b = e.target.closest(".callout"); if (!b) return;
+    const c = callouts[+b.dataset.n];
+    if (c.tab !== state.tab) { state.tab = c.tab; renderTabs(); }
+    selectItem(c.i);
+  });
+  window.addEventListener("resize", () => requestAnimationFrame(layoutCallouts));
   $("tabs").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) selectTab(b.dataset.tab); });
-  document.addEventListener("mouseover", (e) => { if (e.target.closest(".slot, .op-card, .tabs button")) beep(1600, 0.015, 0.015); });
+  document.addEventListener("mouseover", (e) => { if (e.target.closest(".slot, .op-card, .tabs button, .callout")) beep(1600, 0.015, 0.015); });
   $("soundBtn").addEventListener("click", () => { soundOn = !soundOn; localStorage.setItem("sfx", soundOn ? "1" : "0"); updateSoundBtn(); beep(900); });
   document.addEventListener("keydown", (e) => {
     if (/^[1-9]$/.test(e.key)) selectPlayer(+e.key - 1);
@@ -164,7 +256,8 @@
       const fromHash = data.players.findIndex((p) => p.id === location.hash.slice(1));
       state.p = fromHash >= 0 ? fromHash : 0;
       updateSoundBtn(); renderSquad(); renderTabs();
-      renderOperators(); renderOperatorInfo(); renderHeader(); renderSlots(); renderItem();
+      renderOperators(); renderOperatorInfo(); renderHeader(); renderSlots(); renderItem(); renderFigure(); markCallouts();
+      document.fonts && document.fonts.ready.then(layoutCallouts);
     })
     .catch((err) => {
       $("squadName").textContent = "DATA FOUT";
