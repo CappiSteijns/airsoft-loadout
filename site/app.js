@@ -189,7 +189,10 @@
     const atts = state.tab === "loadout" ? (it.attachments || []) : [];
     const mods = {};
     if (atts.length) equippedAtts(p, state.i).forEach(({ a }) => Object.entries(a.mods || {}).forEach(([k, v]) => (mods[k] = (mods[k] || 0) + (+v || 0))));
+    const META = ["Gekocht", "Prijs", "Downgrade"];
     const details = Object.entries(it.details || {});
+    const specs = details.filter(([k]) => !META.includes(k));
+    const meta = details.filter(([k]) => META.includes(k));
 
     const groups = ATT_TYPES.concat([...new Set(atts.map((a) => a.type))].filter((t) => !ATT_TYPES.includes(t)))
       .map((t) => ({ t, list: atts.map((a, j) => ({ a, j })).filter(({ a }) => a.type === t) }))
@@ -203,10 +206,11 @@
             <span class="item-slot mono">${esc(it.slot || "")}</span><span class="item-name">${esc(it.name)}</span>
             <button class="equip-big mono ${on ? "on" : ""}" data-equip="${state.i}">${on ? "✓ EQUIPPED" : "+ EQUIP"}</button>
           </div>
-          ${it.notes ? `<div class="item-notes">${esc(it.notes)}</div>` : ""}
+          ${meta.length ? `<div class="item-meta mono">${meta.map(([k, v]) => `${esc(k)} <b>${esc(v)}</b>`).join(" &nbsp;·&nbsp; ")}</div>` : ""}
           <div class="item-stats">${statRows(it, mods)}</div>
         </div>
-        <div class="details">${details.map(([k, v], i) => `<div class="kv" style="--i:${i}"><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join("")}</div>
+        <div class="details">${specs.map(([k, v], i) => `<div class="kv ${i >= 6 ? "extra" : ""}" style="--i:${i}"><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join("")}
+          ${specs.length > 6 ? `<button class="more-btn mono" data-more>+ ${specs.length - 6} specs</button>` : ""}</div>
       </div>
       `;
     $("attPanel").innerHTML = groups.length ? `
@@ -326,10 +330,10 @@
 
     drawLines = animate;
     $("callouts").innerHTML = callouts.map((c, n) => `
-      <button class="callout ${c.att != null ? "att" : ""}" data-n="${n}" style="--i:${n}">
+      <button class="callout ${c.att != null ? "att" : ""}" data-n="${n}" style="--i:${n}" data-tip="${esc(c.it.name)}" aria-label="${esc(c.it.name)}">
         ${c.it.image ? `<span class="callout-img">${img(c.it.image, c.it.type)}</span>` : ""}
         <span class="callout-txt">
-          <span class="callout-slot mono">${c.att != null ? "ATT · " : ""}${esc(c.it.slot || ATT_LABEL[c.it.type] || c.tab)}</span>
+          <span class="callout-slot mono">${esc(c.it.slot || ATT_LABEL[c.it.type] || c.tab)}</span>
           <span class="callout-name">${esc(c.it.name)}</span>
         </span>
       </button>`).join("");
@@ -337,51 +341,36 @@
     markCallouts();
   }
 
+  // Only the selected item gets a label and a line; everything else is a small hotspot on the figure.
   function layoutCallouts() {
     const stage = $("stage"), fig = $("figure");
-    if (!stage || !callouts.length) { $("calloutLines").innerHTML = ""; return; }
+    const svg = $("calloutLines");
+    if (!stage || !callouts.length) { svg.innerHTML = ""; return; }
     const S = stage.getBoundingClientRect(), F = fig.getBoundingClientRect();
     const fx = F.left - S.left, fy = F.top - S.top, fw = F.width, fh = F.height;
-    const narrow = S.width < 640;
     const els = [...$("callouts").children];
-    const pts = callouts.map((c) => ({ x: fx + c.ax * fw, y: fy + c.ay * fh }));
-
-    // split over left and right, keep each side sorted top to bottom, then push apart
-    const sides = { left: [], right: [] };
-    callouts.forEach((c, n) => {
-      const side = c.ax < 0.5 ? "left" : c.ax > 0.5 ? "right" : (sides.left.length <= sides.right.length ? "left" : "right");
-      sides[side].push(n);
-    });
-    // balance when one side is crowded
-    while (Math.abs(sides.left.length - sides.right.length) > 2) {
-      const [from, to] = sides.left.length > sides.right.length ? ["left", "right"] : ["right", "left"];
-      from === "left" ? sides[from].sort((a, b) => callouts[b].ax - callouts[a].ax) : sides[from].sort((a, b) => callouts[a].ax - callouts[b].ax);
-      sides[to].push(sides[from].shift());
-    }
-    const gap = Math.min(50, Math.max(36, (S.height - 30) / Math.max(1, sides.left.length, sides.right.length)));
-    const colW = Math.min(230, Math.max(140, (S.width - fw) / 2 - 50));
+    const colW = Math.min(260, Math.max(170, (S.width - fw) / 2 - 40));
     let lines = "";
-    for (const side of ["left", "right"]) {
-      const list = sides[side].sort((a, b) => pts[a].y - pts[b].y);
-      const ys = list.map((n) => pts[n].y);
-      for (let k = 1; k < ys.length; k++) ys[k] = Math.max(ys[k], ys[k - 1] + gap);
-      const over = ys.length ? ys[ys.length - 1] - (S.height - 20) : 0;
-      if (over > 0) for (let k = ys.length - 1; k >= 0; k--) ys[k] = Math.max(20, Math.min(ys[k] - over, k < ys.length - 1 ? ys[k + 1] - gap : Infinity));
-      list.forEach((n, k) => {
-        const el = els[n], y = ys[k], p = pts[n];
+    callouts.forEach((c, n) => {
+      const el = els[n];
+      const x = fx + c.ax * fw, y = fy + c.ay * fh;
+      if (el.classList.contains("active")) {
+        const side = c.ax <= 0.5 ? "left" : "right";
+        const edge = side === "left" ? fx - 30 : fx + fw + 30;
+        const ly = Math.max(30, Math.min(S.height - 30, y));
         el.dataset.side = side;
         el.style.width = colW + "px";
-        const edge = side === "left" ? fx - 40 : fx + fw + 40;
         el.style.left = (side === "left" ? edge - colW : edge) + "px";
+        el.style.top = ly + "px";
+        const elbow = side === "left" ? edge + 16 : edge - 16;
+        lines += `<polyline class="on" points="${edge},${ly} ${elbow},${ly} ${x},${y}"/>`;
+      } else {
+        el.dataset.side = c.ax <= 0.5 ? "left" : "right";
+        el.style.width = "";
+        el.style.left = x + "px";
         el.style.top = y + "px";
-        const cls = (el.classList.contains("active") ? "on" : el.classList.contains("dim") ? "dim" : "") + (callouts[n].att != null ? " att" : "");
-        if (narrow) { lines += `<circle class="dot ${cls}" cx="${p.x}" cy="${p.y}" r="3.5"/>`; return; }
-        const elbow = side === "left" ? edge + 14 : edge - 14;
-        lines += `<polyline class="${cls}" style="--i:${n}" points="${edge},${y} ${elbow},${y} ${p.x},${p.y}"/>
-                  <circle class="dot ${cls}" cx="${p.x}" cy="${p.y}" r="${callouts[n].att != null ? 2.8 : 3.5}"/>`;
-      });
-    }
-    const svg = $("calloutLines");
+      }
+    });
     svg.setAttribute("viewBox", `0 0 ${S.width} ${S.height}`);
     svg.classList.toggle("draw", drawLines);
     drawLines = false;
@@ -391,9 +380,10 @@
   function markCallouts() {
     [...$("callouts").children].forEach((el, n) => {
       const c = callouts[n];
-      const sel = c.tab === state.tab && c.i === state.i;
+      const sel = c.att == null && c.tab === state.tab && c.i === state.i;
       el.classList.toggle("active", sel);
-      el.classList.toggle("dim", c.tab !== state.tab);
+      el.classList.toggle("hotspot", !sel);
+      el.classList.toggle("related", c.att != null && c.tab === state.tab && c.i === state.i);
     });
     layoutCallouts();
   }
@@ -442,6 +432,8 @@
     const c = e.target.closest(".slot"); if (c) selectItem(+c.dataset.i);
   });
   $("itemStage").addEventListener("click", (e) => {
+    const m = e.target.closest("[data-more]");
+    if (m) { const d = m.parentNode; d.classList.toggle("open"); m.textContent = d.classList.contains("open") ? "− minder" : `+ ${d.querySelectorAll(".kv.extra").length} specs`; return; }
     const b = e.target.closest("[data-equip]"); if (b) toggleEquip(+b.dataset.equip);
   });
   $("attPanel").addEventListener("click", (e) => { const a = e.target.closest("[data-att]"); if (a) toggleAtt(+a.dataset.att); });

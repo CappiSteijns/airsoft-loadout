@@ -381,7 +381,7 @@ kbd { border: 1px solid var(--muted); padding: 0 5px; margin: 0 2px; font-family
 @keyframes float { 50% { transform: translateY(-10px); } }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .bg-grid, .bg-scan::after, .figure::after, .item-visual img, .item-visual svg, .stage-ring { animation: none !important; }
 }
 
 /* ---------- responsive ---------- */
@@ -414,3 +414,63 @@ kbd { border: 1px solid var(--muted); padding: 0 5px; margin: 0 2px; font-family
 .figure-svg .is-light .fig-beam { display: none; }
 .figure-svg .is-light .fig-cone { display: inline; fill: url(#lightCone) !important; stroke: none !important; filter: none !important; animation: flicker 3s ease-in-out infinite; }
 @keyframes flicker { 50% { opacity: .7; } }
+
+/* ---------- v4: calmer figure — hotspots instead of permanent labels ---------- */
+.callout.hotspot {
+  width: 14px; height: 14px; padding: 0; border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(8, 11, 10, .85); border: 1.5px solid var(--accent) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
+  animation: none;
+}
+.callout.hotspot > * { display: none; }
+.callout.hotspot.att { width: 10px; height: 10px; border-style: solid !important; opacity: .75; }
+.callout.hotspot:hover { transform: translate(-50%, -50%) scale(1.35); background: var(--accent); z-index: 5; }
+.callout.hotspot::after {
+  content: attr(data-tip); position: absolute; top: 50%; transform: translateY(-50%);
+  white-space: nowrap; font-size: 13px; padding: 3px 8px;
+  background: rgba(8, 11, 10, .95); border: 1px solid var(--accent); color: var(--text);
+  opacity: 0; pointer-events: none; transition: opacity .15s;
+}
+.callout.hotspot[data-side="left"]::after { right: 20px; }
+.callout.hotspot[data-side="right"]::after { left: 20px; }
+.callout.hotspot:hover::after { opacity: 1; }
+.callout.hotspot.related { opacity: 1; background: var(--accent); animation: hotPulse 1.6s ease-in-out infinite; }
+@keyframes hotPulse { 50% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--accent) 0%, transparent), 0 0 12px var(--accent); } }
+.callout.active { z-index: 4; padding: 8px 12px; border-width: 1px; background: rgba(8, 11, 10, .9); box-shadow: 0 0 24px color-mix(in srgb, var(--accent) 25%, transparent); animation: fadeIn .3s both; }
+.callout.active .callout-name { font-size: 16px; white-space: normal; }
+.callout.active .callout-img { width: 70px; height: 34px; }
+.callout-lines polyline.on { stroke-width: 1.5; }
+
+/* ---------- v4: compact item panel ---------- */
+.item-meta { font-size: 12px; color: var(--muted); margin-top: 4px; }
+.item-meta b { color: var(--text); font-weight: 600; }
+.details { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); column-gap: 18px; align-content: center; }
+.details .kv { font-size: 13px; padding: 3px 0; }
+.details .more-btn { grid-column: 1 / -1; justify-self: start; margin-top: 6px; font-size: 11px; color: var(--accent); }
+.details:not(.open) .kv.extra { display: none; }
+.item-top { grid-template-columns: 200px 1.1fr 1fr; }
+.item-notes { font-size: 12px; margin-top: 2px; }
+
+/* ---------- v4: compact attachments ---------- */
+.att-title span { display: none; }
+.att-panel .att-groups { gap: 4px; }
+.att-type { margin: 6px 0 3px; }
+.att-chip { padding: 4px 6px; margin-bottom: 3px; }
+.att-name { font-size: 13px; }
+.att-mods { display: none; }
+.att-chip:hover .att-mods, .att-chip.on .att-mods { display: flex; }
+.att-icon { width: 38px; height: 22px; }
+.att-check { width: 18px; height: 18px; font-size: 11px; }
+.slot { padding: 9px 10px; margin-bottom: 7px; }
+.slot-icon { width: 56px; height: 38px; }
+.slot-name { font-size: 16px; }
+
+/* ---------- v4: calmer header + motion ---------- */
+.glitch::before, .glitch::after { opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .glitch::before, .glitch::after { display: none; }
+}
+.item-head { flex-wrap: nowrap; }
+.item-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.equip-big { flex: none; }
