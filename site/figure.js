@@ -35,7 +35,7 @@ window.OperatorFigure = {
     <g data-gear="goggles">
       <path d="M84 41 h32 v10 q-6 4 -12 0 l-4 -3 l-4 3 q-6 4 -12 0 Z"/>
       <path d="M87 43.5 h26 M84 45 L80 44 M116 45 L120 44" class="fig-line"/>
-      <image class="ph" x="85" y="32.5" width="30" height="17.3" preserveAspectRatio="xMidYMid meet"/>
+      <image class="ph" x="84" y="32.6" width="32" height="12.9" preserveAspectRatio="xMidYMid meet"/>
     </g>
     <g data-gear="vest">
       <path d="M72 82 L128 82 L126 168 L74 168 Z"/>
