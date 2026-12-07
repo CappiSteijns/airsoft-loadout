@@ -17,29 +17,35 @@ Bij de eerste start wordt het voorbeeldbestand daar automatisch neergezet.
 ## Operator toevoegen
 Kopieer een blok in `players` en geef het een eigen `id`, `callsign` en `accent`. De site toont automatisch alle operators (toetsen 1-9).
 
-## Operator-figuur en callouts
-In het midden staat een gestileerde operator met lijnen naar alle items uit LOADOUT, GEAR en EXTRA'S.
-- Waar een item op het lichaam wijst volgt uit `type`. Zelf kiezen kan met `"anchor"`: head, face, chest, shoulder, primary, optic, back, hip, belt, thigh, knee, feet.
-  Precies plaatsen kan ook met coördinaten: `"anchor": [0.6, 0.35]` (x en y van 0 tot 1 binnen de figuur).
-- Eigen foto in plaats van de figuur: `"figure": "images/cappi.png"` bij de speler. Gebruik een staande foto met transparante achtergrond in verhouding 1:2 (bijv. 600x1200). Zet dan bij de items een `anchor` met coördinaten.
+## Indeling (v2)
+Links staat de lijst met WAPENS / GEAR / EXTRA'S, in het midden de operator en rechts de details van het geselecteerde item.
+Er staan geen labels of lijnen rond de figuur: het geselecteerde item krijgt alleen een ring op de figuur.
+
+## Operator-figuur
+- De figuur is een rustig, donker silhouet. Gedragen gear en het wapen in de handen worden als foto op de figuur gezet.
+- Het eerste uitgeruste lange wapen (rifle, smg, sniper, lmg, shotgun) houdt de operator vast. Zet je dat uit, dan pakt hij het volgende.
+- Op de figuur: helmet, goggles, vest, holster, en op het wapen de attachments optic, muzzle, laser (light) en mag.
+- Zonder foto (of als de foto ontbreekt) tekent de site een donkere vervanger, geen lijntekening.
+- Wil je op de figuur een andere (bijgesneden) foto dan in de lijst? Zet die bij `figImage`, bijvoorbeeld alleen de helm zonder bril en masker.
+- Waar de ring komt volgt uit `type`. Zelf kiezen kan met `"anchor": [0.6, 0.35]` (x en y van 0 tot 1 binnen de figuur).
+- Eigen foto in plaats van de figuur: `"figure": "images/cappi.png"` bij de speler (staande foto, transparante achtergrond, verhouding 1:2,1).
+- Items die niet gedragen worden (battery, charger, gas, ammo, case, tool) krijgen geen ring.
 
 ## Foto's toevoegen
-Zet de foto in `images/` in je data-map met de bestandsnaam die in `loadouts.json` bij `image` staat. Zolang een foto ontbreekt, toont de site het icoon.
-Items zonder lijn naar de figuur (niet gedragen): battery, charger, gas, ammo, case, tool. Geef zo'n item een `anchor` als je toch een lijn wilt.
+Zet de foto in `images/` in je data-map met de bestandsnaam die in `loadouts.json` bij `image` staat. Zolang een foto ontbreekt, toont de site een icoon.
+Foto's met een transparante achtergrond (PNG) zien er op de figuur het mooist uit.
 
 ## Equippen en attachments
-- Elk item heeft een equip-knop (✓ / +), ook met `SPATIE` voor het geselecteerde item. Uitgerust of niet zie je direct terug op de figuur.
+- Elk item heeft een schakelaar in de lijst en een EQUIP-knop bij de details, ook met `SPATIE`. Je ziet het direct terug op de figuur.
 - Standaard staat alles aan. Een item standaard uit zetten: `"equipped": false`.
-- Wapens kunnen `attachments` hebben. Per type (optic, muzzle, grip, laser, mag, stock) kan er één tegelijk aan:
+- Wapens kunnen `attachments` hebben. Per type (optic, muzzle, grip, laser, mag, stock) kan er één tegelijk aan; kies ze onder GUNSMITH:
   ```json
   "attachments": [
     { "type": "optic", "name": "Red dot", "image": "images/reddot.png", "equipped": true, "mods": { "Precisie": 10, "Mobiliteit": -2 } }
   ]
   ```
-  `mods` passen de stats-balkjes aan (groen = beter, rood = slechter).
-- Wat je in de site equipt wordt per browser onthouden. De standaard komt uit het JSON-bestand en met "Reset loadout" ga je daar weer naar terug.
-- Uitgeruste gear en attachments met een foto verschijnen als foto op de figuur; zonder foto wordt een lijntekening getoond.
-- Wil je op de figuur een andere (bijgesneden) foto dan in de lijst? Zet die bij `figImage`, bijvoorbeeld alleen de helm zonder bril en masker.
+  `mods` passen de stats-balkjes aan (groen = beter, rood = slechter). Attachments met "(standaard)" in de naam zitten al op het wapen en worden niet extra getekend.
+- Wat je in de site equipt wordt per browser onthouden. Met "↺ Standaard loadout" ga je terug naar wat in het JSON-bestand staat.
 
 ## Deployen met Portainer (Unraid)
 1. Portainer > Stacks > Add stack > **Repository**.

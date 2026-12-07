@@ -69,6 +69,7 @@
               "type": "laser",
               "name": "Weapon flashlight met drukschakelaar",
               "image": "images/flashlight.png",
+              "figImage": "images/flashlight-fig.png",
               "equipped": true,
               "mods": {
                 "Mobiliteit": -2
