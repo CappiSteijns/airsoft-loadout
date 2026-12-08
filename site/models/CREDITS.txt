@@ -3,4 +3,13 @@ Source: https://sketchfab.com/3d-models/m4-assault-rifle-9bd9446a97a84712b82bf6f
 License: CC BY-NC 4.0 (http://creativecommons.org/licenses/by-nc/4.0/) - non-commercial use only.
 Changes: textures recompressed to WebP (gltf-transform); upper/handguard recoloured bronze at runtime.
 
+Attachments (all CC BY 4.0, http://creativecommons.org/licenses/by/4.0/).
+Changes for all of them: textures recompressed to WebP (gltf-transform); turned, scaled and placed on the rifle at runtime.
+- att-reddot.glb: "Red Dot Sight" by JSlyin - https://sketchfab.com/3d-models/red-dot-sight-0ff33023c036416f917f64ce4fa3f827
+- att-acog.glb: "ACOG Scope" by GC_3D_ART - https://sketchfab.com/3d-models/acog-scope-286f48a9123c4f05be81147c85f8d0d7
+- att-suppressor.glb: "Textured Suppressor - Free Download" by RMT - https://sketchfab.com/3d-models/textured-suppressor-free-download-d176b5b1b03f4a78983698c6f7675023
+- att-m600.glb: "SureFire M600DF Game Ready Flashlight" by mbvisuals1 - https://sketchfab.com/3d-models/surefire-m600df-game-ready-flashlight-c04c7a9b2f8346bd90c3938b0af8024a
+- att-afg.glb: "Low-Poly Magpul AFG" by notcplkerry - https://sketchfab.com/3d-models/low-poly-magpul-afg-a92a52cbb5854f7c8e33507f579073f7 (only one of the two copies in the file is used)
+- att-foregrip.glb: "Foregrip" by elitej1gaming - https://sketchfab.com/3d-models/foregrip-52781078a99c4e55934dab26a998875f
+
 3D viewer: three.js (MIT), bundled in site/vendor/three.min.js.

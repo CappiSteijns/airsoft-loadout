@@ -50,54 +50,43 @@ function bronzeWhere(mesh, test) {
   mesh.geometry = ng; mesh.material = [orig, br];
 }
 
-// --- attachments, built from simple shapes -------------------------------------------------
-function suppressor() {
-  const g = new T.Group();
-  const body = new T.Mesh(new T.CylinderGeometry(0.095, 0.095, 0.78, 20), mat(0x26292c, 0.55, 0.4));
-  body.rotation.z = Math.PI / 2; g.add(body);
-  for (let i = 0; i < 6; i++) {           // grooves
-    const ring = new T.Mesh(new T.TorusGeometry(0.096, 0.008, 6, 20), mat(0x111214, 0.7, 0.2));
-    ring.rotation.y = Math.PI / 2; ring.position.x = -0.25 + i * 0.1; g.add(ring);
-  }
-  const cap = new T.Mesh(new T.CylinderGeometry(0.1, 0.1, 0.04, 20), mat(0x3a3e42, 0.4, 0.6));
-  cap.rotation.z = Math.PI / 2; cap.position.x = 0.39; g.add(cap);
-  g.position.set(M4.hider + 0.39, M4.bore, 0);
-  return g;
-}
-
-function redDot() {
-  const g = new T.Group(), m = mat(0x1c1e20, 0.6, 0.3);
-  const base = new T.Mesh(new T.BoxGeometry(0.46, 0.06, 0.15), m); base.position.set(0.23, 0.03, 0); g.add(base);
-  const body = new T.Mesh(new T.BoxGeometry(0.32, 0.1, 0.17), m); body.position.set(0.16, 0.11, 0); g.add(body);
-  const hoodShape = new T.Shape();       // tall frame at the front
-  hoodShape.moveTo(0, 0); hoodShape.lineTo(0.08, 0); hoodShape.lineTo(0.08, 0.26); hoodShape.lineTo(0.02, 0.26); hoodShape.lineTo(0, 0.2);
-  const hood = new T.Mesh(new T.ExtrudeGeometry(hoodShape, { depth: 0.17, bevelEnabled: false }), m);
-  hood.position.set(0.34, 0.06, -0.085); g.add(hood);
-  const lens = new T.Mesh(new T.BoxGeometry(0.01, 0.15, 0.13),
-    new T.MeshStandardMaterial({ color: 0x5a2a2a, roughness: 0.1, metalness: 0.6, transparent: true, opacity: 0.75 }));
-  lens.position.set(0.35, 0.2, 0); g.add(lens);
-  const dial = new T.Mesh(new T.CylinderGeometry(0.05, 0.05, 0.04, 16), mat(0x2c2f32, 0.5, 0.5));
-  dial.position.set(0.18, 0.18, 0); g.add(dial);
-  g.position.set(M4.optic, M4.railTop, 0);
-  return g;
-}
-
-function flashlight() {
-  const g = new T.Group(), m = mat(0x17191b, 0.5, 0.4);
-  const tube = new T.Mesh(new T.CylinderGeometry(0.045, 0.045, 0.42, 16), m); tube.rotation.z = Math.PI / 2; tube.position.x = 0.21; g.add(tube);
-  const head = new T.Mesh(new T.CylinderGeometry(0.065, 0.05, 0.16, 16), m); head.rotation.z = Math.PI / 2; head.position.x = 0.48; g.add(head);
-  const lens = new T.Mesh(new T.CircleGeometry(0.058, 20), new T.MeshBasicMaterial({ color: 0xfff6d8 }));
-  lens.rotation.y = Math.PI / 2; lens.position.x = 0.561; g.add(lens);
-  const mount = new T.Mesh(new T.BoxGeometry(0.14, 0.05, 0.05), m); mount.position.set(0.22, 0, -0.04); g.add(mount);
-  // soft beam
-  const beamGeo = new T.CylinderGeometry(0.05, 0.42, 1.8, 32, 1, true);
-  beamGeo.translate(0, 0.9, 0);
-  const beam = new T.Mesh(beamGeo, new T.MeshBasicMaterial({
-    color: 0xfff3d0, transparent: true, opacity: 0.035, depthWrite: false, side: T.FrontSide, blending: T.AdditiveBlending
-  }));
-  beam.rotation.z = -Math.PI / 2; beam.position.x = 0.56; g.add(beam);
-  g.position.set(M4.light.x, M4.light.y, M4.light.z);
-  return g;
+// --- attachments: real GLB models ----------------------------------------------------------
+// Each model is turned so its long axis runs along +x (front = +x), scaled to a real-world
+// length and snapped to a spot on the rifle (see place()). Rotations were checked by eye.
+const ATT = {
+  reddot:     { src: "models/att-reddot.glb",     rot: [0, -Math.PI / 2, 0], len: 0.6 },
+  acog:       { src: "models/att-acog.glb",       rot: [0, Math.PI, 0],      len: 0.95 },
+  suppressor: { src: "models/att-suppressor.glb", rot: [0, Math.PI / 2, 0],  len: 1.05 },
+  m600:       { src: "models/att-m600.glb",       rot: [-Math.PI / 2, 0, 0], len: 0.84, lift: 1.3 },
+  afg:        { src: "models/att-afg.glb",        rot: [0, Math.PI / 2, 0],  len: 0.55, keep: (z) => z > -0.08 },  // file holds two copies
+  foregrip:   { src: "models/att-foregrip.glb",   rot: [0, 0, 0],            height: 0.58 }
+};
+const attCache = new Map();
+function loadAtt(key) {
+  if (!attCache.has(key)) attCache.set(key, new Promise((res, rej) => new T.GLTFLoader().load(ATT[key].src, (g) => {
+    const cfg = ATT[key], inner = g.scene;
+    if (cfg.keep) inner.traverse((o) => {
+      if (!o.isMesh) return;
+      const pos = o.geometry.attributes.position, idx = o.geometry.index ? o.geometry.index.array : [...Array(pos.count).keys()], out = [];
+      for (let i = 0; i < idx.length; i += 3) if (cfg.keep((pos.getZ(idx[i]) + pos.getZ(idx[i + 1]) + pos.getZ(idx[i + 2])) / 3)) out.push(idx[i], idx[i + 1], idx[i + 2]);
+      const g2 = o.geometry.clone(); g2.setIndex(out); o.geometry = g2.toNonIndexed();   // drops the unused copy, so the bounds are right
+    });
+    inner.rotation.set(...cfg.rot);
+    const holder = new T.Group(); holder.add(inner); holder.updateMatrixWorld(true);
+    let box = new T.Box3().setFromObject(holder), size = box.getSize(new T.Vector3());
+    holder.scale.setScalar(cfg.height ? cfg.height / size.y : cfg.len / size.x);
+    holder.updateMatrixWorld(true);
+    box = new T.Box3().setFromObject(holder);
+    // re-centre: origin at bottom-centre of the bounding box
+    const c = box.getCenter(new T.Vector3());
+    inner.position.sub(new T.Vector3(c.x, box.min.y, c.z).divideScalar(holder.scale.x));
+    holder.updateMatrixWorld(true);
+    holder.userData.box = new T.Box3().setFromObject(holder);
+    holder.traverse((o) => { if (o.isMesh && o.material && cfg.lift) { o.material = o.material.clone(); o.material.color.multiplyScalar(cfg.lift); o.material.metalness = Math.min(o.material.metalness, 0.35); o.material.metalnessMap = null; } });   // fully metallic + dark room = pitch black
+    holder.traverse((o) => { if (o.isMesh && o.material && o.material.transmission) { o.material.transmission = 0; o.material.transparent = true; o.material.opacity = 0.55; } });
+    res(holder);
+  }, undefined, rej)));
+  return attCache.get(key).then((h) => { const c = h.clone(); c.userData.box = h.userData.box; return c; });
 }
 
 // soft contact shadow under the gun
@@ -165,19 +154,38 @@ export function createViewer() {
       gun = new T.Group();
       g.scene.scale.setScalar(S); g.scene.rotation.y = -Math.PI / 2;
       gun.add(g.scene); gun.updateMatrixWorld(true);
-      root.add(gun); finish = null; res();
+      root.add(gun); finish = null; measure(); res();
     }, undefined, rej));
     return loading;
   }
 
-  // wanted = { finish: "half-bronze"|"black", optic: bool, muzzle: bool, light: bool }
+  // where the rail and handguard are, measured from the model once it has loaded
+  let hg = null;
+  function measure() {
+    const b = new T.Box3();
+    gun.traverse((o) => { if (o.isMesh && /Handguard/.test(o.name)) b.expandByObject(o); });
+    hg = b.isEmpty() ? new T.Box3(new T.Vector3(1.4, 0, -0.17), new T.Vector3(2.8, 0.45, 0.17)) : b;
+  }
+
+  function place(slot, obj) {
+    const b = obj.userData.box, len = b.max.x - b.min.x, h = b.max.y - b.min.y, d = b.max.z - b.min.z;
+    if (slot === "optic") obj.position.set(M4.optic + len / 2 + (len > 0.7 ? 0.05 : 0.2), M4.railTop, 0);
+    if (slot === "muzzle") obj.position.set(M4.hider + len / 2 - 0.06, M4.bore - h / 2, 0);
+    if (slot === "light") obj.position.set(M4.hider - len / 2, M4.light.y - h / 2, hg.max.z + d / 2 - 0.06);
+    if (slot === "grip") obj.position.set(hg.min.x + (hg.max.x - hg.min.x) * 0.62, hg.min.y - h + 0.03, 0);
+  }
+
+  // opts = { finish: "half-bronze"|"black", optic: "reddot"|"acog", muzzle: "suppressor", light: "m600", grip: "afg"|"foregrip" }
+  let token = 0;
   async function show(opts) {
     wanted = opts; await load();
+    const my = ++token;
     setFinish(opts.finish || "black");
+    const want = ["optic", "muzzle", "light", "grip"].filter((k) => ATT[opts[k]]);
+    const objs = await Promise.all(want.map((k) => loadAtt(opts[k]).catch((e) => { console.error(e); return null; })));
+    if (my !== token) return;
     atts.clear();
-    if (opts.optic) atts.add(redDot());
-    if (opts.muzzle) atts.add(suppressor());
-    if (opts.light) atts.add(flashlight());
+    objs.forEach((o, n) => { if (o) { place(want[n], o); atts.add(o); } });
   }
 
   function resize() {
@@ -204,5 +212,5 @@ export function createViewer() {
     controls.update(); renderer.render(scene, camera);
   })();
 
-  return { attach, show, resetView, canvas, ready: load };
+  return { attach, show, resetView, canvas, camera, controls, ready: load };
 }

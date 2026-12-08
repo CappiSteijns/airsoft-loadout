@@ -63,7 +63,7 @@
   // state
   // ---------------------------------------------------------------------------
   let data;
-  const state = { p: 0, tab: "loadout", i: 0, slot: null, specs: false, view3d: false };
+  const state = { p: 0, tab: "loadout", i: 0, slot: null, specs: false, view3d: true };
   const player = () => data.players[state.p];
   const list = (tab = state.tab) => player()[tab] || [];
 
@@ -330,12 +330,14 @@
   let viewerP = null;
   function mount3D(p, i) {
     const el = document.getElementById("v3d"); if (!el) return;
-    const gun = p.loadout[i], on = attsOn(p, i).map(({ a }) => a).filter((a) => !isStd(a));
+    const gun = p.loadout[i], on = attsOn(p, i).map(({ a }) => a);
+    const pick = (type, fn) => { const a = on.find((x) => x.type === type); return a ? (a.model3d || fn(a.name)) : null; };
     const opts = {
       finish: /bronze/i.test(`${gun.name} ${gun.notes || ""}`) ? "half-bronze" : "black",
-      optic: on.some((a) => a.type === "optic"),
-      muzzle: on.some((a) => a.type === "muzzle"),
-      light: on.some((a) => a.type === "laser" && /light|lamp|flash/i.test(a.name))
+      optic: pick("optic", (n) => /acog|scope|4x|tapo/i.test(n) ? "acog" : "reddot"),
+      muzzle: pick("muzzle", (n) => /suppress|demper|silenc/i.test(n) ? "suppressor" : null),
+      light: pick("laser", (n) => /light|lamp|flash|m600/i.test(n) ? "m600" : null),
+      grip: pick("grip", (n) => /vertical|verticale|vfg/i.test(n) ? "foregrip" : "afg")
     };
     viewerP = viewerP || import("./viewer3d.js").then((m) => m.createViewer());
     viewerP.then((v) => { v.attach(el); return v.show(opts); })
@@ -358,7 +360,7 @@
           ${total ? `<div class="gs-count mono">ATTACHMENTS ${fitted}/${total}<span class="pips">${attTypes(gun).map((t) => `<i class="${attsOn(p, i).some(({ a }) => a.type === t && !isStd(a)) ? "on" : ""}"></i>`).join("")}</span></div>` : ""}
           <button class="gs-equip ${on ? "on" : ""}" data-equip="${i}">${on ? "✓ EQUIPPED" : "EQUIP"}</button>
         </div>
-        <div class="rig-wrap">${view3d ? `<div class="v3d-wrap" id="v3d"><div class="v3d-load mono">3D laden…</div></div><div class="v3d-hint mono">Sleep om te draaien</div><a class="v3d-credit mono" href="https://sketchfab.com/3d-models/m4-assault-rifle-9bd9446a97a84712b82bf6ffe74db698" target="_blank" rel="noopener">3D-model: “M4 Assault Rifle” door ParaBellis · CC BY-NC 4.0 · aangepast</a>` : rigSVG(p, i)}</div>
+        <div class="rig-wrap">${view3d ? `<div class="v3d-wrap" id="v3d"><div class="v3d-load mono">3D laden…</div></div><div class="v3d-hint mono">Sleep om te draaien</div><a class="v3d-credit mono" href="models/CREDITS.txt" target="_blank" rel="noopener" title="M4: ParaBellis (CC BY-NC 4.0) · red dot: JSlyin · ACOG: GC_3D_ART · demper: RMT · M600: mbvisuals1 · AFG: notcplkerry · grip: elitej1gaming (alle CC BY 4.0) · aangepast">3D: ParaBellis (CC BY-NC) · attachments: 6 makers (CC BY) · credits ↗</a>` : rigSVG(p, i)}</div>
         ${slotRow(p, i)}
         ${statPanel(p, i)}
         <aside class="drawer">${drawer}</aside>

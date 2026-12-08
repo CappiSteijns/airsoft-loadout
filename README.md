@@ -25,9 +25,10 @@ Kopieer een blok in `players` en geef het een eigen `id`, `callsign` en `accent`
 - Rechts de details van het geselecteerde item: stats, attachments, specs, aankoopdatum en prijs.
 
 ## 3D bekijken
-- Bij geweren (type `rifle`) staat onder de gunsmith een knop **3D BEKIJKEN**. Je kunt het wapen dan met de muis of je vinger ronddraaien.
+- Bij geweren (type `rifle`) opent de gunsmith standaard in 3D. Je kunt het wapen met de muis of je vinger ronddraaien; met **FOTO** ga je terug naar de foto.
 - Het 3D-model is "M4 Assault Rifle" van ParaBellis (Sketchfab, CC BY-NC 4.0: alleen niet-commercieel gebruik, met naamsvermelding; die staat in de 3D-weergave). Staat er "bronze" in de naam of notes, dan worden de upper en handguard brons.
-- Optic, muzzle en flashlight die je in de gunsmith aanzet, verschijnen ook op het 3D-model.
+- Attachments die je in de gunsmith aanzet, verschijnen als echt 3D-model op het wapen: red dot of ACOG (optic), demper (muzzle), SureFire M600 (flashlight), Magpul AFG of verticale grip (grip). Welk model een attachment krijgt staat in `"model3d"` (`reddot`, `acog`, `suppressor`, `m600`, `afg`, `foregrip`); zonder dat veld kiest de site op naam.
+- De attachment-modellen zijn CC BY 4.0 (makers in `site/models/CREDITS.txt` en in de 3D-weergave).
 - 3D uitzetten voor één wapen: `"model": false`.
 
 ## Attachments op het wapen

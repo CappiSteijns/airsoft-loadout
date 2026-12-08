@@ -56,6 +56,7 @@
             {
               "type": "optic",
               "name": "Red dot reflex sight (4 reticles)",
+              "model3d": "reddot",
               "image": "images/red-dot.png",
               "equipped": true,
               "mods": {
@@ -64,8 +65,20 @@
               }
             },
             {
+              "type": "optic",
+              "name": "ACOG 4x32 scope",
+              "model3d": "acog",
+              "image": "",
+              "mods": {
+                "Precisie": 12,
+                "Bereik": 8,
+                "Mobiliteit": -6
+              }
+            },
+            {
               "type": "muzzle",
               "name": "Grooved mock suppressor",
+              "model3d": "suppressor",
               "image": "images/suppressor.png",
               "equipped": true,
               "mods": {
@@ -76,6 +89,7 @@
             {
               "type": "laser",
               "name": "Weapon flashlight met drukschakelaar",
+              "model3d": "m600",
               "image": "images/flashlight.png",
               "figImage": "images/flashlight-fig.png",
               "equipped": true,
@@ -86,10 +100,21 @@
             {
               "type": "grip",
               "name": "Angled foregrip (standaard)",
+              "model3d": "afg",
               "image": "",
               "equipped": true,
               "mods": {
                 "Precisie": 4
+              }
+            },
+            {
+              "type": "grip",
+              "name": "Vertical foregrip",
+              "model3d": "foregrip",
+              "image": "",
+              "mods": {
+                "Precisie": 6,
+                "Mobiliteit": -3
               }
             },
             {
