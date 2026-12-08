@@ -20,7 +20,7 @@ Kopieer een blok in `players` en geef het een eigen `id`, `callsign` en `accent`
 ## Indeling
 - Links de profielkaart van de operator (callsign, rol, stats zoals gear-waarde, en hoeveel items er uitgerust zijn).
 - In het midden drie tabs:
-  - **WAPENS**: kies een wapen bovenaan. Het wapen staat groot in beeld (gunsmith) en de uitgeruste attachments zitten op hun echte plek op de foto. Klik op een stip op het wapen of op een slot eronder om een attachment te kiezen.
+  - **WAPENS**: de gunsmith over de hele breedte. Het wapen staat groot in het midden, met dunne lijnen naar een kaartje per attachment-slot (een + betekent leeg). Klik op een kaartje om in het zijpaneel een attachment te kiezen. Rechtsonder de stats, onderaan wissel je van wapen en open je de specs.
   - **GEAR** en **EXTRA'S**: een inventory met kaarten (foto, naam, prijs, aan/uit-schakelaar).
 - Rechts de details van het geselecteerde item: stats, attachments, specs, aankoopdatum en prijs.
 

@@ -63,7 +63,7 @@
   // state
   // ---------------------------------------------------------------------------
   let data;
-  const state = { p: 0, tab: "loadout", i: 0, slot: null, hover: null };
+  const state = { p: 0, tab: "loadout", i: 0, slot: null, specs: false };
   const player = () => data.players[state.p];
   const list = (tab = state.tab) => player()[tab] || [];
 
@@ -188,87 +188,171 @@
     return m;
   }
 
-  function stageSVG(p, i) {
-    const gun = p.loadout[i];
+  // where the slot cards sit around the gun, in gun-photo units (photo scaled to 922 wide)
+  const VB = [-200, -275, 1500, 885];
+  const CARD = { w: 214, h: 150 };
+  const CARD_POS = {
+    optic: [240, -268], laser: [680, -268], muzzle: [1080, -150],
+    grip: [600, 415], mag: [290, 425], stock: [-190, 330]
+  };
+  const COMPACT = matchMedia("(max-width: 1100px)");
+  COMPACT.addEventListener("change", () => { if (data && state.tab === "loadout") renderMain(false); });
+  const PREFERRED_FIGURES = ["Kracht", "FPS", "Gewicht", "Lengte", "Mags", "Systeem"];
+
+  function gunGeometry(gun) {
     const src = gun.image;
-    const size = src ? photoSize(src, () => { if (state.tab === "loadout" && state.i === i) renderStage(); }) : false;
-    if (size === null) return `<div class="stage-wait"></div>`;
-    if (!size) return `<div class="stage-empty">${icon(gun.type)}<span class="mono">Nog geen foto van dit wapen</span></div>`;
-    const [W, H] = size, M = mountsOf(gun, W, H), u = W / 922;
+    const size = src ? photoSize(src, () => { if (state.tab === "loadout" && player().loadout[state.i] === gun) renderMain(false); }) : false;
+    if (size === null) return null;                // still loading
+    const [W, H] = size || [922, 316];
+    const k = 922 / W;                             // scale every gun to the same width
+    const M = mountsOf(gun, W, H);
+    Object.keys(M).forEach((t) => { M[t] = M[t].map((v) => v * k); });
+    return { hasPhoto: !!size, W: 922, H: H * k, M, src };
+  }
+
+  function attCard(p, i, t, M) {
+    const pos = CARD_POS[t]; if (!pos || !M[t]) return { line: "", card: "" };
+    const cur = attsOn(p, i).find(({ a }) => a.type === t);
+    const [x, y] = pos, { w, h } = CARD;
+    const [mx, my, mw, mh] = M[t], ax = mx + mw / 2, ay = my + mh / 2;
+    const ex = clamp(ax, x, x + w), ey = clamp(ay, y, y + h);
+    const std = cur && isStd(cur.a);
+    const cls = [cur ? (std ? "std" : "set") : "empty", state.slot === t ? "open" : ""].join(" ");
+    const body = !cur
+      ? `<div class="ac-plus">+</div><div class="ac-name dim">Leeg</div>`
+      : `<div class="ac-pic">${std ? icon(t) : pic(cur.a)}</div><div class="ac-name">${esc(cur.a.name.replace(/\s*\((standaard|standard)\)/i, ""))}</div>`;
+    return {
+      line: `<g class="lead ${cls}"><line x1="${ax}" y1="${ay}" x2="${ex}" y2="${ey}"/><circle cx="${ax}" cy="${ay}" r="6"/></g>`,
+      card: `<foreignObject x="${x}" y="${y}" width="${w}" height="${h}">
+        <div xmlns="http://www.w3.org/1999/xhtml" class="ac ${cls}" data-slot="${t}">
+          <div class="ac-top"><span>${esc(ATT_LABEL[t] || t)}</span>${std ? "<em>STD</em>" : ""}</div>${body}
+        </div></foreignObject>`
+    };
+  }
+
+  function rigSVG(p, i) {
+    const gun = p.loadout[i], g = gunGeometry(gun);
+    if (!g) return `<div class="stage-wait"></div>`;
+    const { W, H, M } = g;
+    const compact = COMPACT.matches, vb = compact ? [-30, -120, 1260, H + 190] : VB;
     const on = attsOn(p, i), types = attTypes(gun);
     const light = on.find(({ a }) => a.type === "laser" && /light|lamp|flash/i.test(a.name));
-    const vb = [-0.03 * W, -0.13 * W, 1.28 * W, H + 0.19 * W];
-
-    const parts = on.filter(({ a }) => (a.figImage || a.image) && !isStd(a) && M[a.type])
-      .sort((x, y) => (x.a.type === "laser") - (y.a.type === "laser"))
+    const parts = g.hasPhoto ? on.filter(({ a }) => (a.figImage || a.image) && !isStd(a) && M[a.type])
       .map(({ a }) => {
         const [x, y, w, h] = M[a.type];
-        return `<image class="att-img" data-t="${a.type}" href="${esc(url(a.figImage || a.image))}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid meet"/>`;
-      }).join("");
+        return `<image class="att-img" href="${esc(url(a.figImage || a.image))}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid meet"/>`;
+      }).join("") : "";
     let beam = "";
-    if (light) {
-      const [x, y, w, h] = M.laser, cy = y + h * 0.4, x0 = x + w * 0.97, x1 = vb[0] + vb[2], s = 0.085 * W;
+    if (light && g.hasPhoto) {
+      const [x, y, w, h] = M.laser, cy = y + h * 0.4, x0 = x + w * 0.97, x1 = vb[0] + vb[2], s = 0.1 * W;
       beam = `<path class="beam" d="M${x0} ${cy - h * 0.28} L${x1} ${cy - s} L${x1} ${cy + s} L${x0} ${cy + h * 0.28} Z"/>`;
     }
-    const pins = types.filter((t) => M[t]).map((t) => {
-      const [x, y, w, h] = M[t];
-      const cur = on.find(({ a }) => a.type === t);
-      const cls = [cur && !isStd(cur.a) ? "set" : "", state.slot === t ? "open" : "", state.hover === t ? "hover" : ""].join(" ");
-      return `<g class="pin ${cls}" data-slot="${t}" transform="translate(${x + w / 2} ${y + h / 2}) scale(${u})">
-        <circle r="26" class="pin-hit"/><circle r="15" class="pin-glow"/><circle r="8" class="pin-ring"/><circle r="3" class="pin-dot"/>
-      </g>`;
-    }).join("");
+    const gunImg = g.hasPhoto
+      ? `<image class="gun-img" href="${esc(url(g.src))}" x="0" y="0" width="${W}" height="${H}"/>`
+      : `<g class="gun-ghost"><svg x="60" y="-40" width="${W - 120}" height="${H + 80}" viewBox="0 0 120 60" preserveAspectRatio="xMidYMid meet">${ICONS[gun.type] || ICONS.default}</svg>
+         <text x="${W / 2}" y="${H + 60}" text-anchor="middle">Nog geen foto van dit wapen</text></g>`;
+    const cards = compact ? [] : types.map((t) => attCard(p, i, t, M));
     return `
-      <svg class="stage-svg" viewBox="${vb.join(" ")}" preserveAspectRatio="xMidYMid meet">
-        <defs><linearGradient id="beamG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff8e0" stop-opacity=".45"/><stop offset="1" stop-color="#fff8e0" stop-opacity="0"/></linearGradient></defs>
+      <svg class="rig" viewBox="${vb.join(" ")}" preserveAspectRatio="xMidYMid meet">
+        <defs><linearGradient id="beamG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff8e0" stop-opacity=".4"/><stop offset="1" stop-color="#fff8e0" stop-opacity="0"/></linearGradient></defs>
+        <ellipse class="rig-floor" cx="${W / 2}" cy="${H + 70}" rx="${W * 0.55}" ry="26"/>
         ${beam}
-        <image class="gun-img" href="${esc(url(src))}" x="0" y="0" width="${W}" height="${H}"/>
-        ${parts}
-        ${pins}
+        <g class="gun-g">${gunImg}${parts}</g>
+        <g class="ac-layer">${cards.map((c) => c.line).join("")}${cards.map((c) => c.card).join("")}</g>
       </svg>`;
   }
 
-  function renderStage() {
-    const st = document.querySelector("#mainBody .stage");
-    if (!st) return;
-    const p = player(), it = list()[state.i];
-    st.classList.toggle("off", !!it && !isOn(p, "loadout", state.i));
-    st.innerHTML = it ? stageSVG(p, state.i) : "";
-  }
-
-  function slotBar(p, i) {
-    const gun = p.loadout[i], types = attTypes(gun);
-    if (!types.length) return `<div class="slots-empty mono">Geen attachments voor dit wapen.</div>`;
-    const atts = gun.attachments;
-    const bar = types.map((t) => {
-      const cur = attsOn(p, i).find(({ a }) => a.type === t);
-      return `<button class="gs-slot ${state.slot === t ? "open" : ""} ${cur ? "set" : ""}" data-slot="${t}">
-        <span class="gs-type mono">${esc(ATT_LABEL[t] || t)}</span>
-        <span class="gs-pic">${cur ? pic(cur.a) : ""}</span>
-        <span class="gs-cur">${cur ? esc(cur.a.name) : "Geen"}</span>
-      </button>`;
-    }).join("");
-    let opts = "";
-    if (state.slot && types.includes(state.slot)) {
+  // side panel: options for one slot, or the full specs
+  function drawerHTML(p, i) {
+    const gun = p.loadout[i];
+    if (state.slot) {
       const t = state.slot;
-      const list_ = atts.map((a, j) => ({ a, j })).filter(({ a }) => a.type === t);
-      const anyOn = list_.some(({ j }) => isAttOn(p, i, j));
-      opts = `<div class="gs-opts">
-        <div class="gs-opts-title mono">${esc(ATT_LABEL[t] || t)} kiezen</div>
-        <div class="gs-opts-row">
-          <button class="gs-opt ${anyOn ? "" : "on"}" data-none="${t}"><span class="gs-pic"><svg class="ico none" viewBox="0 0 120 60"><circle cx="60" cy="30" r="18"/><path d="M47 43l26-26"/></svg></span><span class="gs-name">Geen</span></button>
-          ${list_.map(({ a, j }) => {
+      const opts = (gun.attachments || []).map((a, j) => ({ a, j })).filter(({ a }) => a.type === t);
+      const anyOn = opts.some(({ j }) => isAttOn(p, i, j));
+      return `
+        <div class="dr-head"><span class="mono">${esc(ATT_LABEL[t] || t)}</span><button class="dr-x" data-close aria-label="Sluiten">✕</button></div>
+        <div class="dr-list">
+          <button class="opt ${anyOn ? "" : "on"}" data-none="${t}"><span class="opt-pic"><span class="ac-plus small">∅</span></span><span class="opt-txt"><b>Geen</b></span></button>
+          ${opts.map(({ a, j }) => {
             const m = Object.entries(a.mods || {}).map(([k, v]) => `<span class="${v > 0 ? "up" : "down"}">${v > 0 ? "+" : ""}${esc(v)} ${esc(k)}</span>`).join("");
-            return `<button class="gs-opt ${isAttOn(p, i, j) ? "on" : ""}" data-att="${j}">
-              <span class="gs-pic">${pic(a)}</span>
-              <span class="gs-name">${esc(a.name)}</span>
-              ${m ? `<span class="gs-mods mono">${m}</span>` : ""}
+            return `<button class="opt ${isAttOn(p, i, j) ? "on" : ""}" data-att="${j}">
+              <span class="opt-pic">${pic(a)}</span>
+              <span class="opt-txt"><b>${esc(a.name)}</b>${m ? `<span class="opt-mods mono">${m}</span>` : ""}</span>
             </button>`;
           }).join("")}
+        </div>`;
+    }
+    if (state.specs) {
+      const details = Object.entries(gun.details || {});
+      return `
+        <div class="dr-head"><span class="mono">Specs</span><button class="dr-x" data-close aria-label="Sluiten">✕</button></div>
+        <div class="dr-specs">${details.map(([k, v]) => `<div class="kv"><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join("")}</div>`;
+    }
+    return "";
+  }
+
+  function statPanel(p, i) {
+    const gun = p.loadout[i], mods = {};
+    attsOn(p, i).forEach(({ a }) => Object.entries(a.mods || {}).forEach(([k, v]) => (mods[k] = (mods[k] || 0) + (+v || 0))));
+    const det = gun.details || {};
+    const figs = PREFERRED_FIGURES.filter((k) => det[k]).slice(0, 3);
+    const bars = Object.entries(gun.stats || {}).map(([k, v]) => {
+      const base = clamp(+v || 0, 0, 100), d = mods[k] || 0, tot = clamp(base + d, 0, 100);
+      const lo = Math.min(base, tot), hi = Math.max(base, tot);
+      return `<div class="sp-stat">
+        <div class="sp-top"><span>${esc(k)}</span><span class="mono">${d ? `<em class="${d > 0 ? "up" : "down"}">${d > 0 ? "+" : ""}${d}</em> ` : ""}${tot}</span></div>
+        <div class="sp-bar"><i style="width:${lo}%"></i>${d ? `<b class="${d > 0 ? "up" : "down"}" style="left:${lo}%;width:${hi - lo}%"></b>` : ""}<u style="left:${tot}%"></u></div>
+      </div>`;
+    }).join("");
+    if (!bars && !figs.length) return "";
+    return `<div class="statpanel">
+      ${figs.length ? `<div class="sp-figs">${figs.map((k) => `<div><span class="mono">${esc(k)}</span><b>${esc(det[k])}</b></div>`).join("")}</div>` : ""}
+      ${bars ? `<div class="sp-bars">${bars}</div>` : ""}
+    </div>`;
+  }
+
+  // mobile: the slot cards as a simple row under the gun
+  function slotRow(p, i) {
+    const gun = p.loadout[i];
+    return `<div class="m-slots">${attTypes(gun).map((t) => {
+      const cur = attsOn(p, i).find(({ a }) => a.type === t);
+      return `<button class="ac ${cur ? (isStd(cur.a) ? "std" : "set") : "empty"} ${state.slot === t ? "open" : ""}" data-slot="${t}">
+        <div class="ac-top"><span>${esc(ATT_LABEL[t] || t)}</span></div>
+        ${cur ? `<div class="ac-pic">${isStd(cur.a) ? icon(t) : pic(cur.a)}</div><div class="ac-name">${esc(cur.a.name)}</div>` : `<div class="ac-plus">+</div><div class="ac-name dim">Leeg</div>`}
+      </button>`;
+    }).join("")}</div>`;
+  }
+
+  function gunsmithHTML(p) {
+    const items = p.loadout, i = state.i, gun = items[i], on = isOn(p, "loadout", i);
+    const fitted = attsOn(p, i).filter(({ a }) => !isStd(a)).length, total = attTypes(gun).length;
+    const meta = ["Gekocht", "Prijs"].filter((k) => gun.details && gun.details[k]);
+    const drawer = drawerHTML(p, i);
+    return `
+      <div class="gsmith ${on ? "" : "off"} ${drawer ? "with-drawer" : ""}">
+        <div class="gs-title">
+          <div class="gs-kind mono">${esc(gun.slot || "")}</div>
+          <h2 class="gs-name">${esc(gun.name)}</h2>
+          ${gun.notes ? `<div class="gs-notes">${esc(gun.notes)}</div>` : ""}
+          ${total ? `<div class="gs-count mono">ATTACHMENTS ${fitted}/${total}<span class="pips">${attTypes(gun).map((t) => `<i class="${attsOn(p, i).some(({ a }) => a.type === t && !isStd(a)) ? "on" : ""}"></i>`).join("")}</span></div>` : ""}
+          <button class="gs-equip ${on ? "on" : ""}" data-equip="${i}">${on ? "✓ EQUIPPED" : "EQUIP"}</button>
+        </div>
+        <div class="rig-wrap">${rigSVG(p, i)}</div>
+        ${slotRow(p, i)}
+        ${statPanel(p, i)}
+        <aside class="drawer">${drawer}</aside>
+        <div class="gs-bottom">
+          <div class="gs-weapons">${items.map((it, n) => `
+            <button class="wbtn ${n === i ? "on" : ""} ${isOn(p, "loadout", n) ? "" : "off"}" data-i="${n}">
+              <span class="mono">${esc(it.slot || "Wapen")}</span><b>${esc(it.name)}</b>
+            </button>`).join("")}
+          </div>
+          <div class="gs-actions">
+            ${Object.keys(gun.details || {}).length ? `<button class="gbtn ${state.specs ? "on" : ""}" data-specs>SPECS</button>` : ""}
+            ${meta.length ? `<span class="gs-meta mono">${meta.map((k) => esc(gun.details[k])).join(" · ")}</span>` : ""}
+          </div>
         </div>
       </div>`;
-    }
-    return `<div class="gs-bar">${bar}</div>${opts}`;
   }
 
   // ---------------------------------------------------------------------------
@@ -276,19 +360,10 @@
   // ---------------------------------------------------------------------------
   function renderMain(animate = true) {
     const p = player(), items = list(), el = $("mainBody");
+    document.body.classList.toggle("mode-gunsmith", state.tab === "loadout" && items.length > 0);
     if (!items.length) { el.innerHTML = `<div class="empty mono">Nog niks in deze categorie.</div>`; return; }
     if (state.tab === "loadout") {
-      el.innerHTML = `
-        <div class="wstrip">${items.map((it, i) => `
-          <div class="wcard ${i === state.i ? "sel" : ""} ${isOn(p, "loadout", i) ? "" : "off"}" data-i="${i}" style="--d:${i}">
-            <div class="wcard-pic">${pic(it)}</div>
-            <div class="wcard-txt"><span class="mono">${esc(it.slot || "")}</span><b>${esc(it.name)}</b></div>
-            <button class="toggle ${isOn(p, "loadout", i) ? "on" : ""}" data-equip="${i}" aria-label="Equip"><i></i></button>
-          </div>`).join("")}
-        </div>
-        <div class="stage"></div>
-        <div class="gunsmith">${slotBar(p, state.i)}</div>`;
-      renderStage();
+      el.innerHTML = gunsmithHTML(p);
     } else {
       el.innerHTML = `<div class="inv">${items.map((it, i) => {
         const on = isOn(p, state.tab, i);
@@ -362,21 +437,21 @@
   function renderAll() { renderOperators(); renderProfile(); renderTabs(); renderMain(); renderDetail(); }
   function selectPlayer(i) {
     if (i < 0 || i >= data.players.length || i === state.p) return;
-    Object.assign(state, { p: i, i: 0, slot: null, hover: null });
+    Object.assign(state, { p: i, i: 0, slot: null, specs: false });
     beep(520, 0.07);
     history.replaceState(null, "", `#${player().id || i}`);
     renderAll();
   }
   function selectTab(t) {
     if (!TABS.includes(t) || t === state.tab) return;
-    Object.assign(state, { tab: t, i: 0, slot: null, hover: null }); beep(700);
+    Object.assign(state, { tab: t, i: 0, slot: null, specs: false }); beep(700);
     renderTabs(); renderProfile(); renderMain(); renderDetail();
   }
   function selectItem(i) {
     const n = list().length; if (!n) return;
     i = (i + n) % n;
     if (i === state.i) return;
-    Object.assign(state, { i, slot: null, hover: null }); beep(1100, 0.03);
+    Object.assign(state, { i, slot: null, specs: false }); beep(1100, 0.03);
     renderMain(false); renderDetail();
   }
   function refresh() { renderMain(false); renderDetail(false); renderProfile(); }
@@ -385,7 +460,8 @@
     equip[kItem(p, state.tab, i)] = on; saveEquip(); equipSfx(on);
     state.i = i; refresh();
   }
-  function openSlot(t) { state.slot = state.slot === t ? null : t; beep(760, 0.03); renderMain(false); }
+  function openSlot(t) { state.slot = state.slot === t ? null : t; state.specs = false; beep(760, 0.03); renderMain(false); }
+  function closeDrawer() { state.slot = null; state.specs = false; renderMain(false); }
 
   // events
   $("operators").addEventListener("click", (e) => { const b = e.target.closest(".op-tab"); if (b) selectPlayer(+b.dataset.i); });
@@ -402,18 +478,13 @@
     const p = player();
     const t = e.target.closest("[data-equip]"); if (t) { toggleEquip(+t.dataset.equip); return; }
     const s = e.target.closest("[data-slot]"); if (s) { openSlot(s.dataset.slot); return; }
+    if (e.target.closest("[data-close]")) { closeDrawer(); return; }
+    if (e.target.closest("[data-specs]")) { state.specs = !state.specs; state.slot = null; beep(760, 0.03); renderMain(false); return; }
     const a = e.target.closest("[data-att]");
     if (a) { const j = +a.dataset.att; const on = !isAttOn(p, state.i, j); setAtt(p, state.i, j, on); equipSfx(on); refresh(); return; }
     const none = e.target.closest("[data-none]");
     if (none) { (p.loadout[state.i].attachments || []).forEach((x, j) => { if (x.type === none.dataset.none) equip[kAtt(p, state.i, j)] = false; }); saveEquip(); equipSfx(false); refresh(); return; }
     const c = e.target.closest("[data-i]"); if (c) selectItem(+c.dataset.i);
-  });
-  // hovering a slot card lights up its pin on the gun
-  $("mainBody").addEventListener("mouseover", (e) => {
-    const s = e.target.closest(".gs-slot"), t = s ? s.dataset.slot : null;
-    if (t === state.hover) return;
-    state.hover = t;
-    document.querySelectorAll("#mainBody .pin").forEach((g) => g.classList.toggle("hover", g.dataset.slot === t));
   });
   $("detail").addEventListener("click", (e) => {
     const eq = e.target.closest("[data-equip]"); if (eq) { toggleEquip(+eq.dataset.equip); return; }
@@ -433,7 +504,7 @@
     else if (e.key === "ArrowRight" || e.key === "ArrowDown") { e.preventDefault(); selectItem(state.i + 1); }
     else if (e.key === "ArrowLeft" || e.key === "ArrowUp") { e.preventDefault(); selectItem(state.i - 1); }
     else if (e.key === " ") { e.preventDefault(); if (list().length) toggleEquip(state.i); }
-    else if (e.key === "Escape" && state.slot) openSlot(state.slot);
+    else if (e.key === "Escape" && (state.slot || state.specs)) closeDrawer();
   });
 
   // ---------------------------------------------------------------------------
