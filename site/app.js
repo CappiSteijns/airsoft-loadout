@@ -340,7 +340,10 @@
       grip: pick("grip", (n) => /vertical|verticale|vfg/i.test(n) ? "foregrip" : "afg")
     };
     viewerP = viewerP || import("./viewer3d.js").then((m) => m.createViewer());
-    viewerP.then((v) => { v.attach(el); return v.show(opts); })
+    // the rest of the operator's kit (with a photo) stands on a shelf behind the rifle
+    const wall = ["gear", "extras"].flatMap((tab) => (p[tab] || []).map((it, n) => ({ it, on: isOn(p, tab, n) })))
+      .filter(({ it, on }) => on && it.image).map(({ it }) => ({ image: url(it.image), slot: it.slot }));
+    viewerP.then((v) => { v.attach(el); v.setWall(wall); return v.show(opts); })
       .then(() => el.classList.add("ready"))
       .catch((err) => { console.error(err); el.innerHTML = `<div class="v3d-err mono">3D kon niet laden</div>`; });
   }

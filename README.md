@@ -29,6 +29,7 @@ Kopieer een blok in `players` en geef het een eigen `id`, `callsign` en `accent`
 - Het 3D-model is "M4 Assault Rifle" van ParaBellis (Sketchfab, CC BY-NC 4.0: alleen niet-commercieel gebruik, met naamsvermelding; die staat in de 3D-weergave). Staat er "bronze" in de naam of notes, dan worden de upper en handguard brons.
 - Attachments die je in de gunsmith aanzet, verschijnen als echt 3D-model op het wapen: red dot of ACOG (optic), demper (muzzle), SureFire M600 (flashlight), Magpul AFG of verticale grip (grip). Welk model een attachment krijgt staat in `"model3d"` (`reddot`, `acog`, `suppressor`, `m600`, `afg`, `foregrip`); zonder dat veld kiest de site op naam.
 - De attachment-modellen zijn CC BY 4.0 (makers in `site/models/CREDITS.txt` en in de 3D-weergave).
+- Achter het wapen staat een wandplank met de rest van de kit: alle gear en extra's die aan staan (equipped) en een foto hebben (PNG met transparante achtergrond werkt het mooist). Zet een item uit en het verdwijnt van de plank.
 - 3D uitzetten voor één wapen: `"model": false`.
 
 ## Attachments op het wapen
