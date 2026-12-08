@@ -26,7 +26,7 @@ Kopieer een blok in `players` en geef het een eigen `id`, `callsign` en `accent`
 
 ## 3D bekijken
 - Bij geweren (type `rifle`) staat onder de gunsmith een knop **3D BEKIJKEN**. Je kunt het wapen dan met de muis of je vinger ronddraaien.
-- Het 3D-model is een gratis low-poly M4 (CC0, Quaternius). Staat er "bronze" in de naam of notes, dan worden de upper en handguard brons.
+- Het 3D-model is "M4 Assault Rifle" van ParaBellis (Sketchfab, CC BY-NC 4.0: alleen niet-commercieel gebruik, met naamsvermelding; die staat in de 3D-weergave). Staat er "bronze" in de naam of notes, dan worden de upper en handguard brons.
 - Optic, muzzle en flashlight die je in de gunsmith aanzet, verschijnen ook op het 3D-model.
 - 3D uitzetten voor één wapen: `"model": false`.
 

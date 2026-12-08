@@ -2,39 +2,52 @@
 // Loaded on demand (dynamic import) so the normal page stays light.
 import * as T from "./vendor/three.min.js";
 
-// mount points for the bundled M4 model (model units)
+// The M4 model (native units, metres) is turned so the muzzle points to +x and scaled by S.
+// world = (-S*z, S*y, S*x) for a native point (x, y, z).
+const S = 6.2;
+const NATIVE = {
+  bore: 0.0397, muzzle: -0.498, railTop: 0.066, opticRear: -0.028,
+  hider: -0.452, light: { z: -0.33, y: 0.037, x: 0.0426 },
+  upperMinY: 0.006, upperRearZ: 0.05     // receiver faces above/in front of this are the upper
+};
 const M4 = {
-  src: "models/m4-lowpoly.glb",
-  bore: 0.65,          // barrel axis height
-  muzzle: 3.26,        // end of the barrel
-  railTop: 0.83,       // top of the upper rail
-  upper: { x0: -0.16, x1: 2.03, y0: 0.43 },   // upper receiver + handguard (bronze on a half-bronze gun)
-  optic: 0.47,         // rear end of the optic on the rail
-  light: { x: 1.32, y: 0.52, z: 0.155 }        // side-mounted light on the handguard
+  src: "models/m4.glb",
+  bore: S * NATIVE.bore,
+  muzzle: -S * NATIVE.muzzle,
+  hider: -S * NATIVE.hider,
+  railTop: S * NATIVE.railTop,
+  optic: -S * NATIVE.opticRear,
+  light: { x: -S * NATIVE.light.z, y: S * NATIVE.light.y, z: S * NATIVE.light.x },
+  center: { x: 0.70, y: -0.15 },
+  floorY: -1.2
 };
 
-const COL = { black: 0x141517, bronze: 0x7a5a34, metal: 0x1d1f22 };
+const COL = { black: 0x141517, bronze: 0x6a5032, metal: 0x1d1f22 };
 
 function mat(color, rough = 0.6, metal = 0.25) {
   return new T.MeshStandardMaterial({ color, roughness: rough, metalness: metal, flatShading: true });
 }
 
-// colour the faces of one mesh by position: bronze for the upper part, black for the rest
-function paintHalfBronze(mesh) {
-  let g = mesh.geometry;
-  if (g.index) g = g.toNonIndexed();
-  const pos = g.attributes.position, n = pos.count, cols = new Float32Array(n * 3);
-  const bronze = new T.Color(COL.bronze), black = new T.Color(COL.black);
-  const v = new T.Vector3();
-  for (let i = 0; i < n; i += 3) {
-    let cx = 0, cy = 0;
-    for (let k = 0; k < 3; k++) { v.fromBufferAttribute(pos, i + k).applyMatrix4(mesh.matrixWorld); cx += v.x / 3; cy += v.y / 3; }
-    const c = (cx > M4.upper.x0 && cx < M4.upper.x1 && cy > M4.upper.y0 && cy < M4.railTop - 0.01) ? bronze : black;
-    for (let k = 0; k < 3; k++) cols.set([c.r, c.g, c.b], (i + k) * 3);
+// Split a mesh's faces into two material groups: bronze where test(centroid) is true, original elsewhere.
+function bronzeWhere(mesh, test) {
+  const g = mesh.geometry, pos = g.attributes.position;
+  const idx = g.index ? g.index.array : [...Array(pos.count).keys()];
+  const keep = [], bronze = [], v = new T.Vector3(), c = new T.Vector3();
+  for (let i = 0; i < idx.length; i += 3) {
+    c.set(0, 0, 0);
+    for (let k = 0; k < 3; k++) c.add(v.fromBufferAttribute(pos, idx[i + k]).applyMatrix4(mesh.matrixWorld));
+    c.multiplyScalar(1 / 3);
+    (test(c) ? bronze : keep).push(idx[i], idx[i + 1], idx[i + 2]);
   }
-  g.setAttribute("color", new T.BufferAttribute(cols, 3));
-  mesh.geometry = g;
-  mesh.material = new T.MeshStandardMaterial({ vertexColors: true, roughness: 0.5, metalness: 0.45, flatShading: true });
+  const ng = g.clone();
+  const dark = mesh.material.clone(); dark.color.setScalar(0.35); dark.roughness = 1; dark.roughnessMap = null; dark.metalnessMap = null;   // matte black lower
+  ng.setIndex([...keep, ...bronze]);
+  ng.clearGroups(); ng.addGroup(0, keep.length, 0); ng.addGroup(keep.length, bronze.length, 1);
+  const orig = dark;
+  const br = orig.clone();
+  br.map = null; br.metalnessMap = null; br.roughnessMap = null;
+  br.color = new T.Color(COL.bronze); br.metalness = 0.45; br.roughness = 0.55;
+  mesh.geometry = ng; mesh.material = [orig, br];
 }
 
 // --- attachments, built from simple shapes -------------------------------------------------
@@ -48,7 +61,7 @@ function suppressor() {
   }
   const cap = new T.Mesh(new T.CylinderGeometry(0.1, 0.1, 0.04, 20), mat(0x3a3e42, 0.4, 0.6));
   cap.rotation.z = Math.PI / 2; cap.position.x = 0.39; g.add(cap);
-  g.position.set(M4.muzzle + 0.25, M4.bore, 0);
+  g.position.set(M4.hider + 0.39, M4.bore, 0);
   return g;
 }
 
@@ -94,7 +107,7 @@ function shadowDisc() {
   gr.addColorStop(0, "rgba(0,0,0,.55)"); gr.addColorStop(1, "rgba(0,0,0,0)");
   x.fillStyle = gr; x.fillRect(0, 0, 128, 128);
   const m = new T.Mesh(new T.PlaneGeometry(6, 1.6), new T.MeshBasicMaterial({ map: new T.CanvasTexture(c), transparent: true, depthWrite: false }));
-  m.rotation.x = -Math.PI / 2; m.position.set(0.85, -0.95, 0);
+  m.rotation.x = -Math.PI / 2; m.position.set(M4.center.x, M4.floorY, 0);
   return m;
 }
 
@@ -117,8 +130,8 @@ export function createViewer() {
   scene.add(new T.AmbientLight(0xffffff, 0.15));
 
   const camera = new T.PerspectiveCamera(28, 16 / 9, 0.1, 100);
-  const target = new T.Vector3(0.85, 0.25, 0);
-  camera.position.set(0.85, 0.55, 9.5);
+  const target = new T.Vector3(M4.center.x, M4.center.y, 0);
+  camera.position.set(M4.center.x, M4.center.y + 0.3, 9.5);
   const controls = new T.OrbitControls(camera, canvas);
   controls.target.copy(target);
   controls.enableDamping = true; controls.dampingFactor = 0.08;
@@ -132,21 +145,26 @@ export function createViewer() {
   const atts = new T.Group(); root.add(atts);
   let gun = null, loading = null, finish = "black", wanted = {};
 
+  const originals = new Map();
   function setFinish(f) {
     if (!gun || f === finish) return; finish = f;
     gun.traverse((o) => {
       if (!o.isMesh) return;
-      if (o.name === "Main") {
-        if (f === "half-bronze") paintHalfBronze(o);
-        else o.material = mat(COL.black, 0.55, 0.35);
-      } else o.material = mat(o.name === "MainLight" ? COL.black : COL.metal, 0.55, 0.35);
+      if (!originals.has(o)) originals.set(o, { g: o.geometry, m: o.material });
+      const { g, m } = originals.get(o);
+      o.geometry = g; o.material = m;
+      if (/StockGrip/.test(o.name)) { o.material = m.clone(); o.material.color.setScalar(0.3); o.material.roughness = 1; o.material.roughnessMap = null; o.material.metalnessMap = null; }   // olive stock -> near black
+      if (f !== "half-bronze") return;
+      if (/Receiver/.test(o.name)) bronzeWhere(o, (c) => c.y > S * NATIVE.upperMinY && c.x > -S * NATIVE.upperRearZ);
+      if (/Handguard/.test(o.name)) bronzeWhere(o, (c) => c.x < M4.hider - 0.02);
     });
   }
 
   function load() {
     if (!loading) loading = new Promise((res, rej) => new T.GLTFLoader().load(M4.src, (g) => {
-      gun = g.scene; gun.updateMatrixWorld(true);
-      gun.traverse((o) => { if (o.isMesh) o.material = mat(o.name === "MainLight" ? COL.black : COL.metal, 0.55, 0.35); });
+      gun = new T.Group();
+      g.scene.scale.setScalar(S); g.scene.rotation.y = -Math.PI / 2;
+      gun.add(g.scene); gun.updateMatrixWorld(true);
       root.add(gun); finish = null; res();
     }, undefined, rej));
     return loading;
@@ -176,7 +194,7 @@ export function createViewer() {
   const ro = new ResizeObserver(resize);
   function attach(el) { el.appendChild(canvas); ro.disconnect(); ro.observe(el); resize(); }
 
-  function resetView() { camera.position.set(0.85, 0.55, 9.5); controls.target.copy(target); controls.autoRotate = true; }
+  function resetView() { camera.position.set(M4.center.x, M4.center.y + 0.3, 9.5); controls.target.copy(target); controls.autoRotate = true; }
 
   let running = true;
   (function loop() {

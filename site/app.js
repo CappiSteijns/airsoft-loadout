@@ -358,7 +358,7 @@
           ${total ? `<div class="gs-count mono">ATTACHMENTS ${fitted}/${total}<span class="pips">${attTypes(gun).map((t) => `<i class="${attsOn(p, i).some(({ a }) => a.type === t && !isStd(a)) ? "on" : ""}"></i>`).join("")}</span></div>` : ""}
           <button class="gs-equip ${on ? "on" : ""}" data-equip="${i}">${on ? "✓ EQUIPPED" : "EQUIP"}</button>
         </div>
-        <div class="rig-wrap">${view3d ? `<div class="v3d-wrap" id="v3d"><div class="v3d-load mono">3D laden…</div></div><div class="v3d-hint mono">Sleep om te draaien</div>` : rigSVG(p, i)}</div>
+        <div class="rig-wrap">${view3d ? `<div class="v3d-wrap" id="v3d"><div class="v3d-load mono">3D laden…</div></div><div class="v3d-hint mono">Sleep om te draaien</div><a class="v3d-credit mono" href="https://sketchfab.com/3d-models/m4-assault-rifle-9bd9446a97a84712b82bf6ffe74db698" target="_blank" rel="noopener">3D-model: “M4 Assault Rifle” door ParaBellis · CC BY-NC 4.0 · aangepast</a>` : rigSVG(p, i)}</div>
         ${slotRow(p, i)}
         ${statPanel(p, i)}
         <aside class="drawer">${drawer}</aside>

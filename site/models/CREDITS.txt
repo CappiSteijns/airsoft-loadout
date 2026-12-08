@@ -1,2 +1,6 @@
-m4-lowpoly.glb: "Assault Rifle 2" from the 50 Low Poly Guns pack by Quaternius (quaternius.com), CC0 / public domain.
+m4.glb: "M4 Assault Rifle" by ParaBellis (https://sketchfab.com/ParaBellis69)
+Source: https://sketchfab.com/3d-models/m4-assault-rifle-9bd9446a97a84712b82bf6ffe74db698
+License: CC BY-NC 4.0 (http://creativecommons.org/licenses/by-nc/4.0/) - non-commercial use only.
+Changes: textures recompressed to WebP (gltf-transform); upper/handguard recoloured bronze at runtime.
+
 3D viewer: three.js (MIT), bundled in site/vendor/three.min.js.

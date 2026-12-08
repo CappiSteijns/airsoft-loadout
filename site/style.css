@@ -300,6 +300,9 @@ body.mode-gunsmith .col-profile, body.mode-gunsmith .col-detail { display: none;
 .is-3d .m-slots .ac-pic img { max-height: 40px; }
 .is-3d .m-slots .ac-plus { font-size: 30px; }
 
+.v3d-credit { position: absolute; right: 24px; top: 22px; font-size: 10px; color: var(--faint); text-decoration: none; }
+.v3d-credit:hover { color: var(--dim); }
+
 /* stats bottom right */
 .statpanel {
   position: absolute; right: 24px; bottom: 74px; z-index: 2; width: 390px;
