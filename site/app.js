@@ -107,7 +107,7 @@
   // ---------------------------------------------------------------------------
   function renderProfile() {
     const p = player();
-    document.documentElement.style.setProperty("--accent", p.accent || "#c6ff3d");
+    document.documentElement.style.setProperty("--op", p.accent || "#eceeef");
     const counts = TABS.map((t) => {
       const items = p[t] || [];
       return { t, on: items.filter((_, i) => isOn(p, t, i)).length, n: items.length };

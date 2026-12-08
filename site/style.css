@@ -1,16 +1,18 @@
-/* Squad Loadout v2: calm, dark, one accent colour per operator */
+/* Squad Loadout: dark neutral theme, white type, green only for "equipped" */
 :root {
-  --bg: #0d1110;
-  --panel: rgba(22, 28, 26, .78);
-  --panel-2: rgba(30, 38, 35, .9);
-  --line: rgba(220, 235, 225, .09);
-  --line-2: rgba(220, 235, 225, .18);
-  --text: #e6ebe7;
-  --dim: #8b968f;
-  --faint: #59635d;
-  --accent: #c6ff3d;
-  --up: #7dff9a;
-  --down: #ff6b5b;
+  --bg: #0a0b0c;
+  --panel: rgba(22, 24, 26, .8);
+  --panel-2: rgba(32, 35, 38, .92);
+  --line: rgba(255, 255, 255, .08);
+  --line-2: rgba(255, 255, 255, .17);
+  --text: #eceeef;
+  --dim: #9ba0a5;
+  --faint: #62676c;
+  --accent: #eceeef;
+  --op: #eceeef;
+  --ok: #2fb35a;
+  --up: #5fd47a;
+  --down: #e5484d;
   --cut: 12px;
   --ease: cubic-bezier(.2, .8, .2, 1);
 }
@@ -32,8 +34,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   position: fixed; inset: 0; z-index: -1; pointer-events: none;
   background:
     radial-gradient(ellipse 50% 60% at 50% 45%, color-mix(in srgb, var(--accent) 7%, transparent), transparent 70%),
-    radial-gradient(ellipse at 50% 120%, #1b2420 0%, transparent 60%),
-    linear-gradient(#0f1413, #0a0d0c);
+    radial-gradient(ellipse at 50% 120%, #1d2023 0%, transparent 60%),
+    linear-gradient(#111315, #08090a);
   transition: background .6s;
 }
 .backdrop::after {
@@ -49,14 +51,14 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   display: flex; align-items: center; gap: 24px;
   padding: 0 24px;
   border-bottom: 1px solid var(--line);
-  background: rgba(10, 13, 12, .7);
+  background: rgba(12, 13, 14, .7);
   backdrop-filter: blur(6px);
 }
 .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
 .brand-mark {
   width: 36px; height: 36px; flex: none;
   display: grid; place-items: center;
-  font-weight: 700; font-size: 20px; color: #0d1110;
+  font-weight: 700; font-size: 20px; color: #0a0b0c;
   background: var(--accent) center/cover no-repeat;
   clip-path: polygon(0 0, 100% 0, 100% 70%, 70% 100%, 0 100%);
 }
@@ -76,17 +78,17 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   transition: color .2s, background .2s, border-color .2s;
 }
 .op-tab:hover { color: var(--text); background: rgba(255, 255, 255, .05); }
-.op-tab.on { color: var(--text); border-color: color-mix(in srgb, var(--c) 50%, transparent); background: color-mix(in srgb, var(--c) 10%, transparent); }
+.op-tab.on { color: var(--text); border-color: color-mix(in srgb, var(--accent) 50%, transparent); background: color-mix(in srgb, var(--accent) 10%, transparent); }
 .op-tab::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px;
-  background: var(--c); transform: scaleX(0); transform-origin: left; transition: transform .3s var(--ease);
+  background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .3s var(--ease);
 }
 .op-tab.on::after { transform: scaleX(1); }
 .op-num { grid-row: span 2; font-size: 12px; color: var(--faint); border: 1px solid var(--line-2); padding: 2px 6px; }
-.op-tab.on .op-num { color: #0d1110; background: var(--c); border-color: var(--c); }
+.op-tab.on .op-num { color: #0a0b0c; background: var(--accent); border-color: var(--accent); }
 .op-call { font-weight: 700; font-size: 16px; letter-spacing: .06em; white-space: nowrap; }
 .op-role { font-size: 10px; text-transform: uppercase; color: var(--faint); }
-.op-tab.on .op-role { color: var(--c); }
+.op-tab.on .op-role { color: var(--accent); }
 
 .sfx { font-size: 11px; color: var(--faint); border: 1px solid var(--line); padding: 6px 10px; }
 .sfx:hover, .sfx.on { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
@@ -113,7 +115,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 /* ---------- profile ---------- */
 .col-profile { padding: 22px 20px 16px; gap: 20px; overflow-y: auto; position: relative; }
-.col-profile::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--accent); }
+.col-profile::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: rgba(255, 255, 255, .5); }
 .col-profile.in > * { animation: fadeUp .4s var(--ease) both; }
 .col-profile.in > *:nth-child(2) { animation-delay: .05s; }
 .col-profile.in > *:nth-child(n+3) { animation-delay: .1s; }
@@ -206,8 +208,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 .toggle { width: 34px; height: 18px; border-radius: 9px; background: rgba(255, 255, 255, .1); position: relative; transition: background .2s; flex: none; }
 .toggle i { position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: var(--dim); transition: transform .2s var(--ease), background .2s; }
-.toggle.on { background: color-mix(in srgb, var(--accent) 35%, transparent); }
-.toggle.on i { transform: translateX(16px); background: var(--accent); }
+.toggle.on { background: color-mix(in srgb, var(--ok) 45%, transparent); }
+.toggle.on i { transform: translateX(16px); background: #fff; }
 
 
 /* ---------- gunsmith (weapons tab, full width) ---------- */
@@ -217,9 +219,11 @@ body.mode-gunsmith .col-profile, body.mode-gunsmith .col-detail { display: none;
   position: relative; flex: 1; min-height: 560px; overflow: hidden;
   border: 1px solid var(--line);
   background:
-    radial-gradient(ellipse 45% 50% at 48% 46%, color-mix(in srgb, var(--accent) 7%, rgba(255, 255, 255, .035)), transparent 70%),
-    repeating-linear-gradient(90deg, rgba(255, 255, 255, .018) 0 2px, transparent 2px 90px),
-    linear-gradient(180deg, #121816, #0b0e0d);
+    radial-gradient(ellipse 50% 55% at 48% 42%, rgba(255, 255, 255, .06), transparent 70%),
+    linear-gradient(90deg, transparent 0 6%, rgba(255, 255, 255, .025) 9%, transparent 13%, transparent 19%, rgba(255, 255, 255, .04) 23%, transparent 28%,
+      transparent 34%, rgba(255, 255, 255, .03) 38%, transparent 42%, transparent 55%, rgba(255, 255, 255, .045) 60%, transparent 65%,
+      transparent 71%, rgba(255, 255, 255, .03) 75%, transparent 80%, transparent 86%, rgba(255, 255, 255, .035) 90%, transparent 95%),
+    linear-gradient(180deg, #1a1c1f 0%, #101113 55%, #08090a 100%);
 }
 .gsmith::before {
   content: ""; position: absolute; inset: 0; pointer-events: none;
@@ -236,7 +240,7 @@ body.mode-gunsmith .col-profile, body.mode-gunsmith .col-detail { display: none;
 .pips i { width: 12px; height: 6px; background: rgba(255, 255, 255, .12); transform: skewX(-20deg); }
 .pips i.on { background: var(--accent); }
 .gs-equip { margin-top: 6px; padding: 6px 12px; font-weight: 700; font-size: 13px; letter-spacing: .12em; color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 60%, transparent); }
-.gs-equip.on { color: #0d1110; background: var(--accent); }
+.gs-equip.on { color: #fff; background: var(--ok); border-color: var(--ok); }
 .gs-equip:hover { filter: brightness(1.1); }
 
 .rig-wrap { position: absolute; inset: 0 0 58px 0; }
@@ -252,8 +256,8 @@ body.mode-gunsmith .col-profile, body.mode-gunsmith .col-detail { display: none;
 .gun-ghost text { fill: var(--faint); font: 20px "Share Tech Mono", monospace; letter-spacing: .1em; }
 
 /* leader lines and slot cards */
-.lead line { stroke: rgba(225, 235, 228, .28); stroke-width: 1.4; }
-.lead circle { fill: #0d1110; stroke: rgba(225, 235, 228, .55); stroke-width: 2; }
+.lead line { stroke: rgba(255, 255, 255, .28); stroke-width: 1.4; }
+.lead circle { fill: #0a0b0c; stroke: rgba(255, 255, 255, .55); stroke-width: 2; }
 .lead.set line { stroke: color-mix(in srgb, var(--accent) 55%, transparent); }
 .lead.set circle { stroke: var(--accent); }
 .lead.open line { stroke: var(--accent); stroke-width: 2; }
@@ -262,13 +266,13 @@ body.mode-gunsmith .col-profile, body.mode-gunsmith .col-detail { display: none;
   box-sizing: border-box; width: 100%; height: 100%; cursor: pointer;
   display: flex; flex-direction: column; gap: 4px; padding: 9px 11px;
   font-family: "Rajdhani", sans-serif; color: var(--text);
-  background: rgba(12, 16, 15, .72); border: 1.5px solid rgba(225, 235, 228, .16);
+  background: rgba(16, 17, 19, .72); border: 1.5px solid rgba(255, 255, 255, .16);
   backdrop-filter: blur(3px);
   transition: border-color .15s, background .15s, transform .15s;
 }
-.ac:hover { border-color: rgba(225, 235, 228, .45); background: rgba(22, 28, 26, .85); }
+.ac:hover { border-color: rgba(255, 255, 255, .45); background: rgba(28, 30, 33, .85); }
 .ac.set { border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
-.ac.open { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, rgba(12, 16, 15, .85)); }
+.ac.open { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, rgba(16, 17, 19, .85)); }
 .ac-top { display: flex; justify-content: space-between; align-items: center; font: 15px "Share Tech Mono", monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); }
 .ac.set .ac-top, .ac.open .ac-top { color: var(--accent); }
 .ac-top em { font-style: normal; font-size: 11px; padding: 0 5px; border: 1px solid var(--line-2); color: var(--dim); }
@@ -286,7 +290,7 @@ body.mode-gunsmith .col-profile, body.mode-gunsmith .col-detail { display: none;
 .statpanel {
   position: absolute; right: 24px; bottom: 74px; z-index: 2; width: 390px;
   display: grid; grid-template-columns: 130px 1fr; gap: 18px;
-  padding: 16px 18px; background: rgba(10, 13, 12, .7); border: 1px solid var(--line); backdrop-filter: blur(4px);
+  padding: 16px 18px; background: rgba(12, 13, 14, .7); border: 1px solid var(--line); backdrop-filter: blur(4px);
 }
 .sp-figs { display: flex; flex-direction: column; gap: 10px; border-right: 1px solid var(--line); padding-right: 14px; }
 .sp-figs span { display: block; font-size: 10px; text-transform: uppercase; color: var(--faint); }
@@ -307,7 +311,7 @@ body.mode-gunsmith .col-profile, body.mode-gunsmith .col-detail { display: none;
 .drawer {
   position: absolute; top: 0; right: 0; bottom: 58px; width: 380px; z-index: 4;
   display: flex; flex-direction: column;
-  background: rgba(12, 16, 15, .94); border-left: 1px solid var(--line-2); backdrop-filter: blur(6px);
+  background: rgba(16, 17, 19, .94); border-left: 1px solid var(--line-2); backdrop-filter: blur(6px);
   transform: translateX(105%); transition: transform .3s var(--ease);
 }
 .with-drawer .drawer { transform: none; }
@@ -329,12 +333,12 @@ body.mode-gunsmith .col-profile, body.mode-gunsmith .col-detail { display: none;
 .dr-specs { padding: 8px 20px 20px; overflow-y: auto; }
 
 /* bottom bar */
-.gs-bottom { position: absolute; left: 0; right: 0; bottom: 0; height: 58px; z-index: 3; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 0 16px; border-top: 1px solid var(--line); background: rgba(8, 10, 10, .6); }
+.gs-bottom { position: absolute; left: 0; right: 0; bottom: 0; height: 58px; z-index: 3; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 0 16px; border-top: 1px solid var(--line); background: rgba(8, 9, 10, .6); }
 .gs-weapons { display: flex; gap: 6px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
 .wbtn { display: flex; flex-direction: column; align-items: flex-start; padding: 5px 14px; border: 1px solid var(--line-2); color: var(--dim); white-space: nowrap; transition: border-color .15s, color .15s, background .15s; }
 .wbtn span { font-size: 9px; letter-spacing: .15em; text-transform: uppercase; color: var(--faint); }
 .wbtn b { font-size: 14px; font-weight: 600; }
-.wbtn:hover { color: var(--text); border-color: rgba(225, 235, 228, .4); }
+.wbtn:hover { color: var(--text); border-color: rgba(255, 255, 255, .4); }
 .wbtn.on { color: var(--text); border-color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); }
 .wbtn.on span { color: var(--accent); }
 .wbtn.off b { text-decoration: line-through; opacity: .6; }
@@ -357,7 +361,7 @@ body.mode-gunsmith .col-profile, body.mode-gunsmith .col-detail { display: none;
   transition: background .2s, color .2s;
 }
 .equip:hover { background: color-mix(in srgb, var(--accent) 15%, transparent); }
-.equip.on { color: #0d1110; background: var(--accent); }
+.equip.on { color: #fff; background: var(--ok); border-color: var(--ok); }
 .d-pic { height: 200px; flex: none; display: grid; place-items: center; background: radial-gradient(ellipse at center, rgba(255, 255, 255, .06), transparent 70%); transition: opacity .2s; }
 .d-pic img { max-width: 100%; max-height: 190px; object-fit: contain; filter: drop-shadow(0 8px 12px rgba(0, 0, 0, .5)); }
 .d-pic .ico { width: 160px; height: 80px; stroke-width: 1.6; }
