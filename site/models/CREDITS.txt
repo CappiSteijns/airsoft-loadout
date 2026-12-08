@@ -1,0 +1,2 @@
+m4-lowpoly.glb: "Assault Rifle 2" from the 50 Low Poly Guns pack by Quaternius (quaternius.com), CC0 / public domain.
+3D viewer: three.js (MIT), bundled in site/vendor/three.min.js.

@@ -63,7 +63,7 @@
   // state
   // ---------------------------------------------------------------------------
   let data;
-  const state = { p: 0, tab: "loadout", i: 0, slot: null, specs: false };
+  const state = { p: 0, tab: "loadout", i: 0, slot: null, specs: false, view3d: false };
   const player = () => data.players[state.p];
   const list = (tab = state.tab) => player()[tab] || [];
 
@@ -323,13 +323,34 @@
     }).join("")}</div>`;
   }
 
+  // ---------------------------------------------------------------------------
+  // 3D view (loaded on demand)
+  // ---------------------------------------------------------------------------
+  const has3D = (gun) => gun.model !== false && gun.type === "rifle";
+  let viewerP = null;
+  function mount3D(p, i) {
+    const el = document.getElementById("v3d"); if (!el) return;
+    const gun = p.loadout[i], on = attsOn(p, i).map(({ a }) => a).filter((a) => !isStd(a));
+    const opts = {
+      finish: /bronze/i.test(`${gun.name} ${gun.notes || ""}`) ? "half-bronze" : "black",
+      optic: on.some((a) => a.type === "optic"),
+      muzzle: on.some((a) => a.type === "muzzle"),
+      light: on.some((a) => a.type === "laser" && /light|lamp|flash/i.test(a.name))
+    };
+    viewerP = viewerP || import("./viewer3d.js").then((m) => m.createViewer());
+    viewerP.then((v) => { v.attach(el); return v.show(opts); })
+      .then(() => el.classList.add("ready"))
+      .catch((err) => { console.error(err); el.innerHTML = `<div class="v3d-err mono">3D kon niet laden</div>`; });
+  }
+
   function gunsmithHTML(p) {
     const items = p.loadout, i = state.i, gun = items[i], on = isOn(p, "loadout", i);
     const fitted = attsOn(p, i).filter(({ a }) => !isStd(a)).length, total = attTypes(gun).length;
     const meta = ["Gekocht", "Prijs"].filter((k) => gun.details && gun.details[k]);
     const drawer = drawerHTML(p, i);
+    const view3d = state.view3d && has3D(gun);
     return `
-      <div class="gsmith ${on ? "" : "off"} ${drawer ? "with-drawer" : ""}">
+      <div class="gsmith ${on ? "" : "off"} ${drawer ? "with-drawer" : ""} ${view3d ? "is-3d" : ""}">
         <div class="gs-title">
           <div class="gs-kind mono">${esc(gun.slot || "")}</div>
           <h2 class="gs-name">${esc(gun.name)}</h2>
@@ -337,7 +358,7 @@
           ${total ? `<div class="gs-count mono">ATTACHMENTS ${fitted}/${total}<span class="pips">${attTypes(gun).map((t) => `<i class="${attsOn(p, i).some(({ a }) => a.type === t && !isStd(a)) ? "on" : ""}"></i>`).join("")}</span></div>` : ""}
           <button class="gs-equip ${on ? "on" : ""}" data-equip="${i}">${on ? "✓ EQUIPPED" : "EQUIP"}</button>
         </div>
-        <div class="rig-wrap">${rigSVG(p, i)}</div>
+        <div class="rig-wrap">${view3d ? `<div class="v3d-wrap" id="v3d"><div class="v3d-load mono">3D laden…</div></div><div class="v3d-hint mono">Sleep om te draaien</div>` : rigSVG(p, i)}</div>
         ${slotRow(p, i)}
         ${statPanel(p, i)}
         <aside class="drawer">${drawer}</aside>
@@ -348,6 +369,7 @@
             </button>`).join("")}
           </div>
           <div class="gs-actions">
+            ${has3D(gun) ? `<button class="gbtn ${view3d ? "on" : ""}" data-3d>${view3d ? "FOTO" : "3D BEKIJKEN"}</button>` : ""}
             ${Object.keys(gun.details || {}).length ? `<button class="gbtn ${state.specs ? "on" : ""}" data-specs>SPECS</button>` : ""}
             ${meta.length ? `<span class="gs-meta mono">${meta.map((k) => esc(gun.details[k])).join(" · ")}</span>` : ""}
           </div>
@@ -364,6 +386,7 @@
     if (!items.length) { el.innerHTML = `<div class="empty mono">Nog niks in deze categorie.</div>`; return; }
     if (state.tab === "loadout") {
       el.innerHTML = gunsmithHTML(p);
+      if (state.view3d && has3D(p.loadout[state.i])) mount3D(p, state.i);
     } else {
       el.innerHTML = `<div class="inv">${items.map((it, i) => {
         const on = isOn(p, state.tab, i);
@@ -479,6 +502,7 @@
     const t = e.target.closest("[data-equip]"); if (t) { toggleEquip(+t.dataset.equip); return; }
     const s = e.target.closest("[data-slot]"); if (s) { openSlot(s.dataset.slot); return; }
     if (e.target.closest("[data-close]")) { closeDrawer(); return; }
+    if (e.target.closest("[data-3d]")) { state.view3d = !state.view3d; beep(700, 0.05); renderMain(false); return; }
     if (e.target.closest("[data-specs]")) { state.specs = !state.specs; state.slot = null; beep(760, 0.03); renderMain(false); return; }
     const a = e.target.closest("[data-att]");
     if (a) { const j = +a.dataset.att; const on = !isAttOn(p, state.i, j); setAtt(p, state.i, j, on); equipSfx(on); refresh(); return; }

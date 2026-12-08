@@ -24,6 +24,12 @@ Kopieer een blok in `players` en geef het een eigen `id`, `callsign` en `accent`
   - **GEAR** en **EXTRA'S**: een inventory met kaarten (foto, naam, prijs, aan/uit-schakelaar).
 - Rechts de details van het geselecteerde item: stats, attachments, specs, aankoopdatum en prijs.
 
+## 3D bekijken
+- Bij geweren (type `rifle`) staat onder de gunsmith een knop **3D BEKIJKEN**. Je kunt het wapen dan met de muis of je vinger ronddraaien.
+- Het 3D-model is een gratis low-poly M4 (CC0, Quaternius). Staat er "bronze" in de naam of notes, dan worden de upper en handguard brons.
+- Optic, muzzle en flashlight die je in de gunsmith aanzet, verschijnen ook op het 3D-model.
+- 3D uitzetten voor één wapen: `"model": false`.
+
 ## Attachments op het wapen
 - Een attachment met foto wordt op de wapenfoto gezet. Gebruik zijaanzichten met een transparante achtergrond.
 - Wil je op het wapen een andere (bijgesneden) foto dan in de lijst? Zet die bij `figImage`.

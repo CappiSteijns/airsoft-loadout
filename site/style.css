@@ -286,6 +286,20 @@ body.mode-gunsmith .col-profile, body.mode-gunsmith .col-detail { display: none;
 .ac-plus.small { font-size: 26px; }
 .m-slots { display: none; }
 
+/* 3D view */
+.v3d-wrap { position: absolute; inset: 0; }
+.v3d { width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
+.v3d:active { cursor: grabbing; }
+.v3d-load, .v3d-err { position: absolute; inset: 0; display: grid; place-items: center; font-size: 12px; color: var(--faint); letter-spacing: .2em; }
+.v3d-wrap.ready .v3d-load { display: none; }
+.v3d-hint { position: absolute; left: 50%; top: 22px; transform: translateX(-50%); font-size: 11px; color: var(--faint); letter-spacing: .12em; pointer-events: none; }
+.is-3d .m-slots { display: flex; position: absolute; left: 28px; bottom: 74px; z-index: 3; gap: 8px; }
+.is-3d .m-slots .ac { width: 150px; height: 112px; padding: 8px 10px; }
+.is-3d .m-slots .ac-top { font-size: 11px; }
+.is-3d .m-slots .ac-name { font-size: 14px; }
+.is-3d .m-slots .ac-pic img { max-height: 40px; }
+.is-3d .m-slots .ac-plus { font-size: 30px; }
+
 /* stats bottom right */
 .statpanel {
   position: absolute; right: 24px; bottom: 74px; z-index: 2; width: 390px;
@@ -458,6 +472,9 @@ kbd { font: inherit; padding: 1px 6px; border: 1px solid var(--line-2); color: v
   .drawer { position: static; width: auto; transform: none; display: none; margin: 0 12px 12px; border: 1px solid var(--line-2); }
   .with-drawer .drawer { display: flex; }
   .gs-bottom { position: static; height: auto; flex-wrap: wrap; padding: 10px 12px; }
+  .is-3d .rig-wrap { position: relative; aspect-ratio: 4 / 3; }
+  .is-3d .m-slots { position: static; display: grid; padding: 0 12px 12px; }
+  .is-3d .m-slots .ac { width: auto; }
 }
 @media (max-width: 600px) {
   .tabs { gap: 18px; }
